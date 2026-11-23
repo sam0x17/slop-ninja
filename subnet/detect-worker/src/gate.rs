@@ -346,9 +346,12 @@ impl Gate {
         Warm { start: true, awake_until: self.awake_until }
     }
 
-    /// The instance stopped or failed: it is not awake.
-    pub fn asleep(&mut self) {
-        self.awake_until = 0;
+    /// Clear a failed warm's provisional deadline and report the current hint.
+    pub fn warm_failed(&mut self, warm: Warm) -> Warm {
+        if self.awake_until == warm.awake_until {
+            self.awake_until = 0;
+        }
+        Warm { awake_until: self.awake_until, ..warm }
     }
 
     /// A ticket's status.
@@ -604,8 +607,24 @@ mod tests {
         assert_eq!(g.warm(700_001), Warm { start: false, awake_until: 700_001 });
         g.done(1, 701_000, Some(1_000));
         assert_eq!(g.awake_until(), 1_301_000);
-        g.asleep();
-        assert!(g.warm(702_000).start);
+    }
+
+    #[test]
+    fn failed_warm_clears_the_reply_and_allows_a_new_warm() {
+        let mut g = gate(1);
+        let warm = g.warm(0);
+        assert_eq!(g.warm_failed(warm), Warm { start: true, awake_until: 0 });
+        assert!(g.warm(1).start);
+    }
+
+    #[test]
+    fn failed_warm_preserves_a_newer_scan_deadline() {
+        let mut g = gate(1);
+        let warm = g.warm(0);
+        g.enter(1, 1, I, 1, 5_000);
+        g.done(1, 2, Some(1));
+        assert_eq!(g.warm_failed(warm), Warm { start: true, awake_until: 600_002 });
+        assert!(!g.warm(3).start);
     }
 
     #[test]

@@ -417,9 +417,7 @@ impl DurableObject for DetectGate {
                 let w = self.gate.borrow_mut().warm(now);
                 // An expiry inside `warm` may admit a waiting ticket.
                 self.wake_settled();
-                if w.start && !self.start_lane().await {
-                    self.gate.borrow_mut().asleep();
-                }
+                let w = if w.start && !self.start_lane().await { self.gate.borrow_mut().warm_failed(w) } else { w };
                 ok_json(&WarmReply { start: w.start, awake_until: w.awake_until })
             }
             _ => status_code(404),

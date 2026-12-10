@@ -36,8 +36,7 @@ separate canonical A runner on the Studio.
 
 Requests are deduplicated by exact text SHA-256. The plan binds the source bytes,
 every range and token count, artifact manifest, tokenizer bridge and execution
-policy. Raw source plans and responses remain in ignored storage; private text
-and its identifying manifests belong in `data/grammar-private/`.
+policy. Keep source text, identifying manifests, private plans and responses in ignored storage.
 
 ## Commands
 

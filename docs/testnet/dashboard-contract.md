@@ -60,9 +60,9 @@ or a DNS change.
 | `registry.json` | `slop_ninja.dashboard.registry/v1` | 64 KiB + 256 × 198 B | 60 s |
 | `m/<key>/rosters/<label>.json` | `slop_ninja.dashboard.roster/v1` | 64 KiB + 512 × 1 KiB | 60 s |
 
-`<key>` is `a`, `b` or `c`. Only `a` is written today. `<label>` uses the
+Live detection uses key `a`. The v1 read path also accepts `b` and legacy `c` for compatibility. `<label>` uses the
 cohort label alphabet `[a-z0-9._-]`: 1 to 4,096 bytes, never `.`, `..` or
-`index`. `<YYYY-MM>` is a UTC month from `01` to `12`. The grammar and the
+`index`. `<YYYY-MM>` is a UTC month from `01` to `12`. The key format and the
 bounds (rule `slop_ninja.dashboard.read_bounds/v3`) are defined in one
 source file, `subnet/dashboard-feed/src/contract.rs`, which the feed and the
 publisher both compile. Each bound follows from bounded fields: fixed
@@ -258,8 +258,7 @@ netuid}`, `generated_at` (unix seconds, floored to the minute) and
   "chain": { "genesis": "0x…", "netuid": 601 }, "generated_at": 1793000040, "sample": false,
   "mechanisms": [
     { "key": "a", "name": "Detection", "state": "live", "chain_mechanism": 0, "stage_set": "cohort/v1" },
-    { "key": "b", "name": "Rewriting", "state": "planned", "chain_mechanism": null, "stage_set": null },
-    { "key": "c", "name": "Shared grammar", "state": "planned", "chain_mechanism": null, "stage_set": null } ] }
+    { "key": "b", "name": "Rewriting", "state": "planned", "chain_mechanism": null, "stage_set": null } ] }
 ```
 
 ## `m/a/now.json`

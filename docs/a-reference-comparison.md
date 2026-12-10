@@ -1,10 +1,6 @@
 # Restoring the stronger A reference
 
-The next A experiment compares the frozen V6 text detector, the fitted native
-CFG-only model and a text-plus-CFG candidate. The grammar and document fallback
-remain frozen. All current A outputs must consume one common learned document
-encoding; a hybrid experiment does not relax the origin, share, attribution or
-Rust serverless inference requirements.
+This diagnostic compares the frozen V6 detector and retained Pangram observations on the same texts.
 
 ## What the history establishes
 
@@ -18,26 +14,13 @@ On the historical R2 view, V6 had **0.03264 Brier**, **95.1% accuracy at 0.5**
 and 0.1007 log loss. That binary view contains 224 human/model-only rows from
 112 families and excludes mixed rows. At its frozen stricter operating point,
 it flagged 3/112 human texts and detected 109/112 model texts. The separate
-all-human diagnostic flagged 3/117. These are different denominators and
-thresholds from the [current shared CFG baseline](../grammar/crates/grammar-a-baseline/SUPERVISED_BASELINE.md).
-The current Brier includes mixed examples, and its training cohort is much
-smaller. Comparing the historical scores cannot isolate feature choice.
+all-human diagnostic flagged 3/117. Those denominators and thresholds differ from the mixed-origin study below.
 
 V6 also remained behind Pangram on its paired 162-text comparison: the strict
 V6 cutoff detected 98/108 model-only and 29/36 mixed texts with 0/18 human flags;
 Pangram's separate content-fraction rule detected 108/108 and 34/36 with 0/18.
 Its later leading-space diagnostic exposed large prediction changes. Restore
 its strengths while retaining these limitations and formatting checks.
-
-Commit `e6b4b4fad547212648b9feae61c6d9d93b5fec52` records the
-[older feature-head comparison](../baseline/detector/FEATURE_NN_RESULTS.md).
-These were word/bigram and **spaCy-derived grammatical features**, not native
-CFG forest features. A roughly parameter-matched combined head improved
-Development log loss from 0.19172 to 0.17137 over word-only; grammar-only was
-0.35901. However, combined-512 flagged only 8/96 hosted outputs at its stricter
-threshold versus V6's 68/96. Those outputs had Train source roots and no human
-controls. This is limited transfer evidence, not general accuracy. The study
-used one seed and did not implement fusion with the pretrained text encoder.
 
 ## Prepared matched diagnostic
 
@@ -88,42 +71,34 @@ is a separately identified result. Do not infer share or attribution from V6.
 ## Matched recovered-model results
 
 The table uses equal source-family weighting within each metric's eligible
-rows. CFG is the previously selected leaf-grammar joint head; its range covers
-all three already-frozen seeds, not a newly chosen best seed. Pangram means
+rows. Pangram means
 its saved content-fraction observations after the existing Calibration-only
 mapping to involvement. Lower Brier is better. All methods see identical exact
 documents; V6's old calibration remains frozen.
 
-| Population | Documents / families | Frozen V6 Brier | CFG Brier | Mapped Pangram Brier |
-| --- | ---: | ---: | ---: | ---: |
-| Development, all origins | 106 / 16 | 0.10272 | 0.12308–0.13986 | 0.07705 |
-| Consumed Test, all origins | 102 / 15 | 0.13959 | 0.12582–0.13412 | 0.09574 |
-| Consumed Test, human/model only | 57 / 15 | 0.02283 | 0.16589 (seed 17) | 0.01073 |
-| Consumed Test, mixed only | 45 / 15 | 0.23824 | 0.07361 (seed 17) | 0.23345 |
+| Population | Documents / families | Frozen V6 Brier | Mapped Pangram Brier |
+| --- | ---: | ---: | ---: |
+| Development, all origins | 106 / 16 | 0.10272 | 0.07705 |
+| Consumed Test, all origins | 102 / 15 | 0.13959 | 0.09574 |
+| Consumed Test, human/model only | 57 / 15 | 0.02283 | 0.01073 |
+| Consumed Test, mixed only | 45 / 15 | 0.23824 | 0.23345 |
 
 V6 recovers strong pure-origin discrimination, but its confident misses on
-mixed examples substantially worsen involvement Brier. CFG's better mixed-only
-Brier accompanies frequent human false positives: at 0.5, family-weighted Test
-human FPR is 66.7% for CFG seed 17, 6.7% for V6, and 0% for mapped Pangram.
+mixed examples worsen involvement Brier. At a cutoff of 0.5 the family-weighted Test human FPR was 6.7% for V6 and 0% for mapped Pangram.
 V6's frozen stricter cutoff yields zero observed human flags here with 80.7%
 family-weighted AI recall. There are only 21 human documents from 15 families;
 zero observed flags is not a rare-false-positive guarantee.
 
 Exposure makes a large difference. On the 57 Test documents from six families
-with no supplied V6-roster match, V6 Brier is 0.27222, CFG seed 17 is 0.15237,
-and mapped Pangram is 0.14842. On the 45 previously evaluated V6-Test documents
-from nine families, these are 0.05117, 0.10813 and 0.06063. The unmatched group
+with no supplied V6-roster match, V6 Brier is 0.27222 and mapped Pangram is 0.14842. On the 45 previously evaluated documents from nine families the scores are 0.05117 and 0.06063. The unmatched group
 contains proportionally more mixed examples, so this difference does not
 isolate exposure from production history or genre. Development likewise
 contains 50 V6 selection/Calibration-exposed documents. These populations
 cannot establish general Pangram parity.
 
 On all 102 Test documents, the paired V6-minus-Pangram Brier gap is +0.04384
-(95% source-family bootstrap interval −0.00952 to +0.11071). CFG seed 17's gap
-is +0.03008 (−0.00630 to +0.06567). Intervals spanning zero do not establish
-equivalence. The [machine-readable aggregate report](a-reference-comparison-results.json)
-retains all seeds, calibration bins, three-way origin metrics, separate
-production/exposure strata, paired uncertainty and input/output hashes.
+(95% source-family bootstrap interval −0.00952 to +0.11071). An interval spanning zero does not establish
+equivalence. The [V6 and Pangram results excerpt](a-reference-comparison-results.json) retains calibration bins, production and exposure strata, paired uncertainty and V6 input/output hashes from the six historical reports. Repeated reports on the same split reuse the observations. Each copied value is indexed by its JSON Pointer into the original aggregate identified by SHA-256.
 
 ```sh
 python baseline/detector/ml/export_v6_cpu_runtime.py \
@@ -132,10 +107,6 @@ python baseline/detector/ml/export_v6_cpu_runtime.py \
 # Install the variant's pinned dependencies in an isolated Python 3.12 runtime.
 python NEW_CPU_VARIANT/runner/infer_compatible.py \
   --artifact NEW_CPU_VARIANT < PREPARED/requests.jsonl > predictions.jsonl
-score_reference_replay --prepared PREPARED --v6-predictions predictions.jsonl \
-  --v6-artifact NEW_CPU_VARIANT --cfg-fit FROZEN_CFG_FIT \
-  --pangram-comparison SAVED_COMPARISON.json --pangram-results SAVED_RESULTS \
-  --out NEW_REPORT.json
 ```
 
 The scorer checks exact-text, source-family, artifact, weight and saved-response
@@ -160,19 +131,4 @@ are detector observations, never authorship or realized-share ground truth.
 Private and restricted material stays ignored; public regression fixtures must
 be synthetic or independently authorized. Automated tests must not call the API.
 
-The fitting comparison should keep data, head capacity and training budgets
-matched between text-only and text-plus-native-CFG, with repeated seeds and a
-CFG-only control. All heads use the shared encoding. Fit and select only on
-the new experiment's Train, Development and Calibration populations; reserve
-new source families and withheld identities for final Test. Retain native
-fallback and missing-feature signals, independent reference works and measured
-fractional rewrite spans. Score AI involvement first and report share and both
-attribution roles separately. A cached text embedding is not free first-time
-inference: the complete text encoder's operators, model size, CPU latency and
-peak memory must also satisfy the Rust/Workers-or-Container constraint.
-
-The [first fitted text-plus-CFG comparison](a-v6-cfg-fusion.md) is complete:
-21 bounded fits and numeric Rust replays on the existing non-Test cohort.
-Text features improve the exposed Development result substantially; the
-incremental CFG involvement gain is small and uncertain. The experiment retains
-all required shared-A heads and does not establish Pangram parity.
+A future head comparison should match data, capacity and optimization budget. Reserve fresh source families before fitting. Report involvement, share and attribution separately, and qualify the full encoder on the serving runtime.

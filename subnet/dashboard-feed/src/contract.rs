@@ -45,7 +45,7 @@
 /// Every dashboard key starts with this prefix.
 pub const PREFIX: &str = "dashboard/v1/";
 
-/// Mechanism keys: A (detection), B (rewriting), C (shared grammar).
+/// Keys accepted by version 1 readers, including the legacy third slot.
 pub const MECHANISMS: &[&str] = &["a", "b", "c"];
 
 /// The longest label the protocol encodes (`MAX_STRING_LEN`).

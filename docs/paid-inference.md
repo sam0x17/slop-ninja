@@ -1,6 +1,6 @@
 # Paid inference
 
-Whitepaper draft 0.66 proposes hosted *A* first, with paid access opened at the
+Whitepaper draft 0.67 proposes hosted *A* first, with paid access opened at the
 coordinator's discretion after quality and service qualification. SlopNinja
 serves the public model. Later private *B* serving requires separate activation.
 Before mainnet, a free detection page, paid checks of longer documents and

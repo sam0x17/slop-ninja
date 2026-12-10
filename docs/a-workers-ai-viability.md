@@ -6,7 +6,7 @@ Workers AI, given that *A* must return two calibrated document percentages
 attribution, and that balanced involvement Brier is the primary comparison.
 The current *A* is a fully fine-tuned ModernBERT-base encoder (about 150M
 parameters, 2,048-token limit) with small numeric heads, which already run in
-Rust in about 0.07 ms ([V6 CFG fusion](a-v6-cfg-fusion.md)). The
+Rust. The
 [CPU inference note](a-cpu-inference.md) covers Containers, Worker-native
 encoders and GPU hosts in detail; this note covers the Workers AI routes and
 ranks every route together. [A on a RunPod GPU backend](a-runpod-backend.md)

@@ -1,11 +1,10 @@
 # Public-model evaluation
 
-[Whitepaper draft 0.66](../whitepaper/slop_ninja.pdf) and the
+[Whitepaper draft 0.67](../whitepaper/slop_ninja.pdf) and the
 [Cloudflare design](cloudflare-subnet-draft.md) define the current proposal.
 Launch admits public *A* artifacts and uses coordinator-led hidden evaluation.
 The coordinator signs the weight row its private scores imply, and every
-validator verifies that row and commits it through native commit/reveal. *B* and *C* activate
-separately. This guide summarizes evaluation policy; the
+validator verifies that row and commits it through native commit/reveal. *B* requires a later activation decision. This guide summarizes evaluation policy. The
 production runner still requires implementation and qualification.
 
 ## What publication provides
@@ -60,10 +59,7 @@ under 24 words is trained, evaluated or decoded, and artifact spec v5 refuses an
 artifact without a token-level head or with a decoder minimum under 24 words. Its
 execution manifest binds the canonical text profile, feature meanings, reference
 pooling, calibration, numerical precision and tolerances, dependencies, allowed
-operators, resource limits, and reference outputs. *A* uses no CFG-derived
-inputs; the dated [viability experiment](cfg-vector-viability.md) and
-[text/CFG fusion](a-v6-cfg-fusion.md) results record why. The native grammar is
-a later *B* input.
+operators, resource limits, and reference outputs.
 
 One shared learned encoding interface is required; useful feature sharing and
 its benefit remain hypotheses.
@@ -78,9 +74,7 @@ n-grams) and pools them into one private writer profile under a qualified,
 versioned pooling contract. A normalized weighted mean is the proposed starting
 point; the contract fixes feature scaling, per-work weights, missing-channel
 handling, and the encoder, feature, and pooling versions. Test sample length,
-topic, register, and variation lost in averaging. CFG writer vectors scored
-below the encoder and are not a profile channel
-([writer-profile comparison](cfg-vs-encoder-results.md)). No profile type
+topic, register, and variation lost in averaging. No profile type
 qualifies yet: a learned matcher trained on fresh authors, with thresholds
 measured on withheld writers and real style-transfer data, must pass before
 `provided_writer` is offered. The named `provided_writer` result ("Provided

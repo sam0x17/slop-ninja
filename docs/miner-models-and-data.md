@@ -2,8 +2,7 @@
 
 The [whitepaper](../whitepaper/slop_ninja.pdf) and the
 [Cloudflare design](cloudflare-subnet-draft.md) define the current proposal.
-Launch includes *A* alone. *B* transformation and the *C* grammar contributions
-that support it require separate activation decisions. This guide describes model and data
+Launch includes *A* alone. Writing transformation requires separate activation. This guide describes model and data
 boundaries; the paper owns reward policy. To take part on testnet subnet 601,
 start with the [testnet miner guide](testnet/miner-guide.md).
 
@@ -59,13 +58,7 @@ model's other outputs.
 The *A* input contract is raw text: an artifact is an ONNX graph with a fixed
 tokenizer, heads, and calibration, and cohorts feed it canonical text. Beyond
 its declared parameters it carries only the tokenizer, calibration, and contract
-files; an embedded text index or lookup table fails admission. *A* uses no
-CFG-derived inputs: a CFG-only model failed its first real-data test, and adding
-CFG to text gave only a small, uncertain gain ([viability](cfg-vector-viability.md),
-[fusion](a-v6-cfg-fusion.md)). The v2 artifact contract still lists a block of
-1,820 CFG coordinates; it is pinned at zero and carries no input
-([artifact spec](testnet/artifact-spec.md)). The native grammar is a later *B*
-input for edit units and revision guidance. Any change to *A*'s input contract
+files. An embedded text index or lookup table fails admission. Any change to *A*'s input contract
 needs a new paired comparison against raw-text models before admission.
 
 Freeze tokenization, feature meanings, and reference pooling with each
@@ -79,10 +72,7 @@ the *A* encoder's output and stylometric features (function-word frequencies and
 character n-grams). The proposed starting profile is a normalized weighted mean
 characterizing that writer. Qualify and freeze pooling, per-work weights, masks,
 feature definitions, and encoder version; measure length, topic, and register
-sensitivity and information lost when varied works are averaged. CFG writer
-vectors scored below the encoder and added little to encoder plus stylometry
-([writer-profile comparison](cfg-vs-encoder-results.md)), so they are not a
-profile channel. The learned matcher receives the profile rather than raw
+sensitivity and information lost when varied works are averaged. The learned matcher receives the profile rather than raw
 reference prose. Trusted preprocessing still reads those references.
 
 A qualifying named match to this private profile is `provided_writer`, displayed
@@ -113,12 +103,7 @@ readability, or tone verdict and cannot change the work's production history.
 The existing [style utility contract](reward-adjudication.md) records candidate
 research formulas without defining a live service.
 
-*B*'s pipeline is planned to use the native grammar to type word, phrase, and
-clause edits and to reparse candidates against their source. *C* would credit
-accepted reusable contributions to that grammar once. Contributions
-must improve the shared parser without hard-coding a document's text. The
-[mechanism policy](../whitepaper/sections/07c-grammar.tex) governs prospective
-credit; development campaign admission alone creates no emission entitlement.
+Proposed revisions are judged against the source for preservation, readability and target voice.
 
 ## Existing research evidence
 
@@ -127,15 +112,6 @@ research comparison. It estimates three origin classes, not AI-written word
 share, and implements neither the proposed shared *A* outputs nor author
 identification. Its released runtime and dependencies remain useful controls.
 
-The [author-projection experiment](author-projection.md) compared
-`3557 -> 128` and `3557 -> 256 -> 128` models with the full word/grammar metric.
-Neither replaced that reference. The
-[Global Voices transfer evaluation](global-voices-transfer.md) also found that
-frozen grammar contributions could reduce accuracy on a new source. For later
-*B* author-fit research, these results motivate comparisons across sources,
-including word-only, grammar-only, and combined inputs. They do not establish
-that the native CFG vector is ready for production, and they do not apply to
-*A*, which reads raw text.
 
 Raw-text decoder baselines remain useful for revision research.
 Record the checkpoint, tokenizer, license, runtime, decoding settings, and cost

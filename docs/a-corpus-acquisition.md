@@ -120,13 +120,11 @@ configurations. The prompt collector records each generation and review before
 producing an immutable catalog. The rewrite collector consumes only accepted
 catalog entries and retains rejected, unsupported and interrupted work. Status
 counts actual bound outputs; planned model names and shell exit codes are not
-completion evidence. Preserve all raw receipts, compress completed payloads,
-and join CFG parse/vector caches by exact text plus the frozen extraction
-profile. Never treat a reused parse as compatible with an arbitrary new profile.
+completion evidence. Preserve raw receipts and compress completed payloads.
 
 `export` requires a terminal state for every planned cell, rechecks completed
 records and response hashes, and preserves source and generation fields in a
-single Train batch. Its manifest supports frozen CFG cache preprocessing. It
+single Train batch. The export
 does not admit the batch into a fit or certify prose fidelity; known quality
 defects and automatic-screening limits must be addressed before training reuse.
 

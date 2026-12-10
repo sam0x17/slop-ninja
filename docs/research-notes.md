@@ -210,46 +210,6 @@ documents curated Cloudflare adapters. Customer cross-account invocation and
 whether public visibility enables asset retrieval are unverified. No adapter
 was made public, and no production architecture was changed.
 
-## Local CFG model comparison (2026-10-22)
-
-The evaluated [local-model report](../grammar/crates/grammar-localbench-items/reports/MODEL_RESULTS.md)
-compares eight models on build-host's RTX 4090. Qwen3.6-35B-A3B led the 192-item
-Rust-expanded decision protocol at 94.79% probe pass, versus 93.23% for rules,
-and is the retained local proposal model. The margin is three items on one
-cohort; sense/frame judgment and full document review are not established.
-The Rust benchmark runtime uses localhost inference without paid-provider
-calls. Unattended campaign readiness remains unproven, so the wave-controller
-direction is deterministic work, bounded local proposals and deferred semantic
-review. See the report for the weaker sentence-repair results and exact scope.
-
-The [independent review calibration](../grammar/crates/grammar-campaign/reports/LOCAL_REVIEW.md)
-now tests that missing stage. After a protocol revision, the retained model
-matched 67/72 assistant-labeled synthetic decisions and 13/20 independently
-adjudicated actual-wave proposals in fast mode. Thinking mode improved synthetic
-decisions to 72/72 and repairs to 21/22, passing that preliminary screen, but
-actual-wave agreement remained 13/20 with one false acceptance and five
-unwarranted definite decisions. Synthetic runtime rose from about 38 seconds to
-362 seconds with four workers. These reused cases do not establish generalization,
-and the model has not completed a reviewed wave. All 39 complete
-ambiguous forests exceeded the conservative 32 KiB packet bound, so contextual
-review needs the smaller conditional decision frontier: all 39 first decisions
-now fit within 24 KiB, while later decisions remain unmeasured. These findings do
-not establish unattended local admission or detector performance.
-
-Supplying complete selected trees did not establish a reliable final reviewer:
-the retained model accepted three of four independently rejected trees and one
-uncertain tree, withholding one rejected tree. All five full inputs fit their
-actual token budgets, with counted prompt tokens matching usage. This is a
-five-case development cohort with no positive reference tree; it establishes a
-failure on those inputs, not general accuracy or accept recall. Native replay
-and passing software tests remain distinct from linguistic review.
-
-The denser Qwen3.8-27B candidate also falsely accepted the first rejected tree
-once reasoning and final-answer budgets were separated. Screening stopped after
-that valid decision; interrupted and unstarted cases are not quality results.
-Neither model has qualified for unattended final review. Larger capacity and
-revised review instructions require fresh evaluation, including defensible trees.
-
 ## Base-model generation scoring as human (2026-10-20)
 
 Source: a tweet the project owner saw by chance on 2026-10-20. The author, link

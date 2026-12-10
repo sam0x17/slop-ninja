@@ -1322,7 +1322,7 @@ weights are unchanged, and they receive the calibration above.
 | E2 | E1 plus a token-span involvement head from exact replacement spans, with attention or max aggregation; share from the projected token mean or a four-bucket expectation | 14 |
 | E3 | The better of E1 and E2 by Dev-iter, plus up to three hard-negative mining rounds over the Train mining pool, scored by A only | 40 |
 | E4 | ModernBERT-large with the E3 winner's recipe; permitted by the user (Q5) | 35 |
-| Controls | Text-only and CFG-only inputs at reduced budget; origin-only and attribution-only controls for the mutual-benefit comparison | 4 |
+| Controls | Origin-only and attribution-only controls for the mutual-benefit comparison | Up to four control fits |
 
 - An arm that reaches its ceiling stops and is reported as budget-limited.
 - An arm is the three seed fits. It is never a best seed and never an
@@ -1353,7 +1353,7 @@ weights are unchanged, and they receive the calibration above.
   Train is reported for both comparisons.
 - **Frontier cohort weight.** It is chosen on Dev-iter from the default
   policy and at most two alternatives, and recorded in the run manifest.
-- Distillation from Pangram and CFG fusion are not arms.
+- Pangram distillation is outside this comparison.
 
 ### Selection
 
@@ -1423,8 +1423,7 @@ against all prior material:
   detector-hosted-v1, detector-origin-v1 and detector-revisions-v1;
 - both consumed final Tests and the fresh Pangram Test of 2026-09-13;
 - the stage-2 and stage-3 Development and Calibration populations;
-- the style-rewrite exports, the CFG archive and the private A stage
-  directories, read only;
+- the style-rewrite exports and prior private A stage directories, read only;
 - stage-3 catalog-inventory candidates and broadened-source acquisitions that
   the other session has opened or reserved;
 - every Train-side pool of this protocol, including Stack Exchange, the

@@ -1133,7 +1133,7 @@ fn the_websites_fixtures_parse_into_the_publisher_types() {
 }
 
 #[test]
-fn the_index_document_lists_a_live_and_b_c_planned() {
+fn the_index_document_lists_live_detection_and_planned_rewriting() {
     let c = chain();
     let d = index_doc(&settings(&c), time_of(118));
     let v = checked(&Doc::Index, &d);

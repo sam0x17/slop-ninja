@@ -6,10 +6,9 @@ substantial human false-positive problem on the reserved population. This Test
 is consumed: its results cannot select checkpoints, calibration, features or
 thresholds for a subsequent experiment.
 
-## Detection and CFG comparison
+## Detection comparison
 
-The [aggregate evidence](a-final-test-results.json) contains all sixteen
-configurations, every seed, calibration bins and family-aware intervals. Brier
+The [detector results excerpt](a-final-test-results.json) contains seven text-only configurations at three seeds, the frozen V6 and Pangram comparisons, calibration bins and family-aware intervals. Each value retains its JSON Pointer into the original report identified by SHA-256. Brier
 below gives equal weight to source families and to observed origin classes
 within each family. This is the frozen research population, not deployment
 prevalence. FPR uses the diagnostic 0.5 involvement cutoff; the API does not
@@ -20,13 +19,7 @@ replacement-span labels.
 | --- | ---: | ---: | ---: |
 | Frozen V6, original calibration | 0.12434 | 12.50% | Not provided |
 | **Preselected warm text** | **0.07661** | **23.96%** | **9.04** |
-| Matched warm text+CFG | 0.07841 | 21.88% | 9.42 |
 | Full-data text, 333 Train works | 0.05937 | 12.50% | 9.13 |
-| Full-data text+CFG | 0.06625 | 14.58% | 9.68 |
-| Grammatical-leaf CFG only | 0.14692 | 43.75% | 21.30 |
-| All aggregate CFG | 0.15834 | 51.04% | 22.63 |
-| Four-bin ordered CFG probe | 0.17452 | 70.83% | 27.99 |
-| Matched global CFG control | 0.14569 | 41.67% | 21.53 |
 | CAL-mapped Pangram comparator | 0.01537 | 0 observed | Different output meaning |
 
 The selected-minus-Pangram Brier gap is **+0.06124**, with paired 95% family
@@ -43,14 +36,6 @@ three-way accuracy is 92.11%. Those differently weighted figures must not replac
 the primary balanced comparison. Frozen V6's pure human/model Test Brier is
 0.02822; its mixed-only Brier is 0.31659. Its historical 95.1% binary accuracy
 and 0.03264 Brier are separate evidence, not results on this population.
-
-There is no consistent CFG benefit. Warm combined-minus-text Brier is +0.00180
-[−0.00770, +0.01017]. The earlier small MLP's combined-minus-text result is
-−0.01005 [−0.02285, +0.00182], an uncertain gain. Full-data CFG fusion worsens
-Brier by +0.00687 [+0.00291, +0.01119]. The four-bin probe is worse than its
-global control by +0.02883 [+0.01253, +0.04656]. These are fixed descriptive
-contrasts, without a multiple-comparison guarantee. They do not test full tree
-topology or sentence-level learned representations.
 
 Full-data text scores better than the selected model by 0.01724 Brier on Test
 (selected-minus-full-data interval [+0.00060, +0.03417]), although it ranked
@@ -143,19 +128,16 @@ that splice cues, edition artifacts or pretraining exposure have been removed.
 The cumulative audit checked protected IDs, source families, aliases, text
 hashes and original scratch prompts before acquisition. Historical V6 Test
 overlap was checked through retained source metadata; complete historical
-normalized Test hashes were unavailable. The grammar, fallback and resolver
-were frozen. No Test-driven grammar changes or fitting occurred.
+normalized Test hashes were unavailable.
 
 ## Inputs, outputs and inference
 
 The selected model uses frozen V6's 768 classifier-input coordinates and a
 learned shared residual encoder. A 2,588-coordinate input comprises those text
-coordinates and a constant-zero 1,820-coordinate CFG block. The residual branch
+coordinates and a block of 1,820 coordinates fixed at zero. The residual branch
 is `2588 → 64 tanh → 768`; its output is added to the raw V6 representation.
 Origin, conditional mixed share, human attribution and model attribution all
-consume the same resulting encoding. The combined control instead supplies
-910 grammatical-leaf rates and 910 availability coordinates in the CFG block.
-That representation preserves neither full tree topology nor sentence order.
+consume the same resulting encoding.
 
 The numeric contract returns all three origin probabilities, both attribution
 roles and their involvement probabilities. Confidence is
@@ -176,14 +158,7 @@ Weights total approximately 605 MB; peak process RSS is 1.67 GiB, and a
 measurements do not qualify Workers/Wasm or Cloudflare Containers. No deployment
 was implemented.
 
-First-time final-Test CFG extraction took 15m27s for 414 documents, with 434,536
-KiB peak RSS, 5.44 seconds of parser loading, and document p50/p95 of 1.95/4.34s.
-V6 extraction took 12m28s and 1,132,560 KiB peak RSS. These separate capped jobs
-used one CPU each and zero swap. All 606,553 bytes are accounted for. Of 125,631
-tokens, 118 remain unresolved; 62 of 6,455 windows reached resource limits.
-Native-complete, fallback-complete and partial windows remain distinguished.
-No document was dropped for incomplete parsing. Cached projection and sub-ms
-numeric heads do not eliminate first-time encoder or parser work.
+V6 extraction took 12m28s with 1,132,560 KiB peak process RSS. Cached projections omit the cost of first-time encoding.
 
 ## Evidence and reproduction
 
@@ -229,9 +204,7 @@ Git; the public report contains counts, metrics and cryptographic bindings only.
 
 ## Conclusion and next experiment
 
-The evidence supports continuing text-based shared A research. It does not
-support a CFG-only launch, Pangram parity, reliable writer attribution or a
-Cloudflare deployment. More epochs on the existing head are not justified by
+The selected shared model needs further evidence for Pangram parity, reliable writer attribution and a Cloudflare deployment. Additional epochs on the existing head are not justified by
 the learning curves. More independent data helped within the fixed source-size
 comparison, but additional rewrites of a few works cannot replace source and
 genre diversity or establish absence of overfitting.
@@ -243,8 +216,6 @@ Reserve a new Test before fitting. Compare the frozen V6 encoder against one
 low-learning-rate adaptation of its final block, retaining the same shared heads,
 fixed budgets and repeated seeds. That tests whether the frozen representation
 limits detection while maintaining the original-model control. Keep this Test
-as consumed regression evidence. A separate sentence/tree CFG experiment is
-still warranted if grammar-only inputs remain a priority; these count probes
-do not settle that hypothesis. Sentence and paragraph confidence, natural edit
+as consumed regression evidence. Sentence and paragraph confidence, natural edit
 histories, modern documented human workflows and serverless execution remain
 separate qualifications.

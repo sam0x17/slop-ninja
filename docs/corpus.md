@@ -1,6 +1,6 @@
 # Corpus design and collection
 
-We want to find editing choices that improve prose and preserve its meaning while reducing detector scores. Word frequencies and grammatical constructions give us interpretable measurements to investigate. They do not reveal Pangram's internal coordinates or establish that a word caused a detector decision.
+We want to find editing choices that improve prose and preserve its meaning while reducing detector scores. Word frequencies help characterize writing samples. Their association with a detector score can suggest hypotheses for controlled experiments.
 
 ## What exists now
 
@@ -37,7 +37,7 @@ For the human comparison, obtain original writing with credible provenance and p
 
 Keep the task comparable. Contrasting technical model answers with human fiction mainly measures genre. Even within technical writing, cache documentation and philosophy will differ strongly in nouns. Estimate model differences within domain/register strata; then check whether they hold when an entire domain, author, or prompt family is excluded. Report sample counts and lengths for every stratum.
 
-Preserve the original bytes separately from any analysis normalization. Record tokenizer and parser versions. Count all words using one documented convention, and use separate denominators for grammatical features. A passive-clause rate per clause cannot be compared directly with a word rate per token. Parse failures and unsupported languages are missing measurements, not zero occurrences.
+Preserve the original bytes separately from any analysis normalization. Record tokenizer versions and count words using one documented convention. Record unsupported languages and missing measurements explicitly.
 
 ## Frequencies and vectors
 
@@ -45,7 +45,7 @@ The simplest lexical profile is a count for each normalized word plus the total 
 
 Use smoothed rate ratios or log odds to rank candidate anomalies, with minimum occurrence and source-group counts. Show the raw counts and denominators beside every score. If a word occurs once in a reference corpus, a large ratio against that reference remains uncertain. Bootstrap complete source groups rather than pretending adjacent tokens are independent observations. Correct for, or explicitly describe, the many comparisons involved in searching thousands of features.
 
-Build lexical and grammatical vectors separately before combining them. Track function words, content words, part-of-speech sequences, dependency relations, sentence lengths, and selected clause patterns. Normalize each family according to its opportunities. Fit feature selection and scaling on training data only. Evaluate whether grammar adds useful information beyond topic and length; do not assume a larger vector is a better one.
+Fit feature selection and scaling on training data only. Compare writer profiles on held-out works and report performance by topic and length.
 
 These distances describe our measured features. They are neither calibrated probabilities of authorship nor distances to Pangram's decision boundary. A rare word is an editing hypothesis only when a substitute preserves the intended claim and voice.
 
@@ -61,7 +61,7 @@ On failure, the collection directory retains the request record and error, captu
 
 ## Testing editing hypotheses
 
-First test one lexical edit, then one grammatical change, then combinations. Preserve exact candidate bytes and record the intended mechanism before scoring. Alternate unchanged controls and candidate calls in a randomized order. Keep the original and candidate in the same full-document context as well as testing any section in isolation.
+Test individual edits and their combinations. Preserve exact candidate bytes and record the intended mechanism before scoring. Alternate unchanged controls and candidate calls in a randomized order. Keep the original and candidate in the same full-document context as well as testing any section in isolation.
 
 Select edits on the development split. Evaluate a frozen process on new groups, with a fixed generation/query budget and repeated detector calls. Report all scores and the fraction of documents meeting the target, not just the best attempt. A single low score on one passage cannot establish reliable performance below 10%.
 

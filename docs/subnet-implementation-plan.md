@@ -1,10 +1,8 @@
 # Subnet implementation plan
 
 November 10, 2026. This plan implements the [Cloudflare design](cloudflare-subnet-draft.md)
-and [whitepaper draft 0.66](../whitepaper/main.tex). It describes work to build and qualify;
-it does not establish a deployed subnet. Launch includes A alone. B and C have
-separate activation requirements. A reads raw text; the native grammar serves
-later B and C. The shared protocol crate implements the `reward-v2`
+and [whitepaper draft 0.67](../whitepaper/main.tex). It describes work to build and qualify;
+it does not establish a deployed subnet. Launch includes raw-text detection alone. Transformation requires separate activation. The shared protocol crate implements the `reward-v2`
 calculation (the `reward-v1` band rule on `quant-v1` quantized scores), the
 copy policy, private submission records, the launch and reward-intent
 authorizations, the cohort phase checks and the coordinator's signed row. On
@@ -142,9 +140,7 @@ registration.
 
    Inventory the existing subnet adapter, the parser-free A crates
    (`grammar-a-baseline` and related), evaluation code, and receipt prototypes.
-   Reuse tested components. The A launch path has no native-parser dependency.
-   Keep the grammar workspace independent of the subnet workspace; its native
-   parser serves later B.
+   Reuse tested components. Keep training tools independent of the subnet workspace.
    Record upstream revisions and available RPC methods, authentication, history
    coverage, and submission behavior. Resolve the observed RPC HTTP 403 before
    relying on that endpoint; service fees remain budgeted at zero.
@@ -754,12 +750,7 @@ feedback, preservation checks, and its own evaluation/funding rules. Writer
 profiles use the A encoder plus stylometric features; a learned matcher on fresh
 authors, with thresholds measured on withheld writers and real style-transfer
 data, must qualify before any profile backs `provided_writer` or B's author-fit
-feedback. Later B work uses the native grammar for edit units and revision
-guidance, and grammar-level explanations belong to that guidance. C's
-contribution format, linguistic review, duplicate/overlap handling, and one-time
-award settlement follow their own activation plan, which may precede B's. A has
-no CFG input, and word-level explanations remain a later feature. None becomes
-an implicit A launch dependency.
+feedback. Word-level explanations are a later feature.
 
 **Validation and workspace practice**
 

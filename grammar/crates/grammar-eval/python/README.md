@@ -5,11 +5,6 @@ training, export, final-block, span and Tier C recipes, their harnesses and
 their tests. Rust supplies corpus preparation, features, evaluation and the
 artifact checks.
 
-The earlier author-evidence trainers (the coordinate, model-size frontier and
-author-projection chains behind `docs/author-projection.md` and
-`docs/global-voices-transfer.md`) and their run notes were removed. Their
-source remains in Git history, for example at commit `7f1d68db`.
-
 Run the tests from the repository root, in an environment built from
 `public_a/requirements-linux-x86_64-cu128.lock` (see the
 [training guide](../../../../docs/testnet/training-guide.md)):

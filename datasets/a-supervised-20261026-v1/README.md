@@ -2,9 +2,7 @@
 
 This snapshot preserves **552 records from 85 source families**, including 88
 examples with measured fractional AI share. The five JSONL files total
-7,106,505 bytes (7.11 MB). They are the public projection of the completed
-[shared CFG baseline](../../grammar/crates/grammar-a-baseline/SUPERVISED_BASELINE.md),
-also used for the [recovered V6 comparison](../../docs/a-reference-comparison.md).
+7,106,505 bytes (7.11 MB). They contain the public records used for the [recovered V6 comparison](../../docs/a-reference-comparison.md).
 Publication does not alter the fitted models or their original input hashes.
 
 | File | Records | Purpose |

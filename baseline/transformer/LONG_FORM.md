@@ -21,8 +21,7 @@ Separate three kinds of context:
   cross-references and the argument's dependencies. A locally equivalent synonym
   can still break a term defined elsewhere. A changed condition can contradict a
   later conclusion. These require checks beyond a local similarity score.
-- The author profile describes word and grammar choices across independent
-  writing samples. Measure resemblance across the book and by chapter, so a
+- The author profile captures the target voice across independent writing samples. Measure resemblance across the book and by chapter, so a
   closer overall average cannot conceal chapters with incompatible voices.
 
 Preserve quotations, citations, equations and code through format-aware handling.

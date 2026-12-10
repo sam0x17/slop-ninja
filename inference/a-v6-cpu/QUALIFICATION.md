@@ -161,7 +161,7 @@ source digests.
 The crate has its own Cargo workspace/lock and builds in `rust-a-target`.
 Seven focused tests passed (six inference/operator tests and one comparison
 test), and the locked offline release build passed. Boundary tests cover exact
-request fields/bytes, duplicate IDs, raw h plus explicit zero CFG, combined and
+request fields/bytes, duplicate IDs, raw h plus the reserved zero block, combined and
 diagnostic-control rejection, all five positive supervision requirements,
 contract/representation/normalization binding and unchanged copied operators.
 
@@ -194,7 +194,7 @@ At the first qualification the copied ModernBERT, LayerNorm and trace files
 were byte-identical to the qualified prototype; their later numeric-profile
 additions and rotary-table change were requalified as above. Only the wrapper exposes the already computed `head.norm`
 tensor before the original classifier. Raw h enters the existing WarmSharedModel
-with 1,820 zero CFG coordinates. The frozen Train normalization applies only
+with 1,820 fixed zero coordinates. The frozen Train normalization applies only
 inside the residual branch, while the raw bypass and common shared encoding
 remain intact. No graph, kernel, architecture, weights or calibration was changed.
 

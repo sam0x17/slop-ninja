@@ -3,14 +3,9 @@
 The model drafting a document should be able to use B throughout revision. It
 can retain the author's brief, discussion and argument context, propose bounded
 word and clause alternatives, and inspect their measured effects before choosing
-an edit. B supplies the grammar and word-occurrence measurements, materializes
-combinations, and records detector observations and editorial decisions.
+an edit. B records the exact revision, detector observations and editorial decisions.
 
-The intended division of work is developed in [SEARCH_DIRECTIONS.md](SEARCH_DIRECTIONS.md):
-grammar and statistical models generate the alternatives, while the LLM mainly
-selects and reviews them for preserved meaning and requested voice. Granular A
-feedback is a complementary research direction. Model-proposed alternatives in
-the current experiments are controls for that longer-term design.
+The [raw-text study](SEARCH_DIRECTIONS.md) defines how to evaluate document revisions and feedback.
 
 An MCP server is a useful interface for this workflow. MCP exposes tools and
 context to a host application; the host determines how its model uses that
@@ -30,12 +25,9 @@ remains an experimental editing process with no newly trained B weights.
    Historical samples inform the author profile; the requested register governs
    this document. An academic sample does not require academic phrasing in a book
    for general readers.
-2. B generates exact alternatives from grammar rules and contextual word-choice
-   statistics. The writing model reviews these choices using the brief and may
-   reject an alternative, request another neighborhood or keep the source.
-   Model-proposed replacements remain available as an experimental comparison
-   and a way to identify gaps in the grammar. An unchanged option remains
-   available at every round.
+2. For each candidate, record the source span, proposed text and its surrounding
+   passage. The writing model can reject an alternative, propose another one
+   or keep the source. Retain the unchanged document at every round.
 3. B materializes compatible combinations and measures the resulting text. Keep
    several paths, including edits that initially leave detection unchanged or
    increase it. Report observed conditional effects; no measurement establishes
@@ -65,7 +57,7 @@ explicitly, independently of the transport connection.
 | Operation | Result | Existing component and remaining work |
 | --- | --- | --- |
 | Open a revision session | Immutable root, brief, reference and budget bindings; revision ID | Menu walk bindings exist; session and document-context storage need an adapter. |
-| Inspect style and context | Named grammar/word measurements, reference differences and exact scoring coverage | Menu measurements and document coverage exist; selective retrieval remains to be built. |
+| Inspect style and context | Reference differences and exact scoring coverage | Menu measurements and document coverage exist; selective retrieval remains to be built. |
 | Evaluate an edit menu | Candidate IDs, exact diffs, conditional score effects, style distances and missing evidence | `menu prepare`, pinned A inference and `menu rank` exist; bounded job scheduling needs an adapter. |
 | Record review and choose | Exact reviewed revision, reasons, unresolved checks and unchanged/rollback decisions | `menu select` records positive selection; review history, rejection and rollback need a session interface. |
 | Confirm a document | Full coverage report and separately identified A/Pangram evidence | Document and external-report commands exist; production confidential routing remains required. |

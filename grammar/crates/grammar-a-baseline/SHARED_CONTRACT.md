@@ -43,11 +43,7 @@ research prediction files may additionally retain a learned `encoding` for the
 separately versioned reference-retrieval diagnostic; it is not part of this Rust
 prediction schema. Neither references nor private profile names are published.
 
-The selected architecture, exact private artifact bindings, reference predictions,
-conformance tolerance, commands and measured limits are in
-[SUPERVISED_BASELINE.md](SUPERVISED_BASELINE.md). Numeric inference is CPU-only and
-the library cross-compiles to Wasm. Complete Workers execution and the native
-parser's serverless memory/runtime requirements remain to be qualified.
+The Rust numeric library supports CPU inference. A complete hosted runtime requires separate qualification.
 
 ## Full A research contract (E1 full encoder, E2 token span), v2
 

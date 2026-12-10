@@ -19,7 +19,7 @@ The receipt schema is `slop_ninja_public_comparison_review_v1`, with these field
 - `reviewed_reports`, mapping absolute report paths to their SHA-256 hashes.
 
 For both candidates, review every declared public case report and its comparison
-with V6, plus the hosted and grammar reports. Also review each treatment/control
+with V6, plus the remaining reports identified by the frozen plan. Also review each treatment/control
 case comparison. The current seven-case plan requires 39 files. Preserve the
 operating points, source-group denominators, paired uncertainty and known limits
 when assessing recall, human false positives and agreement with saved Pangram

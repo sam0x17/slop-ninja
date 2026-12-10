@@ -1,9 +1,7 @@
 # Private SlopNinja artifact storage
 
-This standalone Rust tool snapshots CFG archives, fitted models and retained
-experiment evidence for private Cloudflare R2 storage. It does not change the
-grammar workspace lockfile, parse data, select models, call detectors or delete
-sources. Its manifests and bundles contain private material and belong in ignored
+This standalone Rust tool snapshots datasets, fitted models and retained
+experiment evidence for private Cloudflare R2 storage. It has its own lockfile and reads source bytes without modifying them. Its manifests and bundles contain private material and belong in ignored
 storage, never Git. Keep reusable code and non-sensitive documentation in Git.
 
 Build on the authorized host in a bounded job:
@@ -64,7 +62,7 @@ slop_ninja_artifact_store restore NEW_SNAPSHOT NEW_RESTORE_DIRECTORY
 The versioned manifest maps logical file paths to contiguous byte ranges and
 SHA256 hashes. Each content-addressed chunk holds at most 64 MiB of input,
 compressed with Zstandard level 3 and a frame checksum. Both stored and decoded
-bytes have SHA256 bindings. Already compressed CFG files, SQLite indexes,
+bytes have SHA256 bindings. Already compressed files, SQLite indexes,
 weights and text all restore exactly as supplied. Chunks bound memory
 and API upload sizes and reduce request overhead for thousands of small files.
 There is no cross-snapshot file-level deduplication guarantee: inserting files

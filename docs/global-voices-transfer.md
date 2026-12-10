@@ -1,11 +1,6 @@
-# Global Voices author transfer
+# Global Voices source selection
 
-The frozen Blog-trained model recognized the attributed author with **73.81%
-top-1 accuracy** on a provisional Global Voices corpus. Its complete lexical
-families scored **77.98%**; retaining the learned grammar contributions reduced
-accuracy by 4.17 percentage points on this sample. We made no fitting or
-calibration changes. This is a small, descriptive transfer test, not a new model
-selection result.
+This record documents rights, author roles and limits of the Global Voices collection used in source discovery.
 
 ## Collection
 
@@ -66,36 +61,6 @@ distinct dates supply references; later whole dates supply queries. One writer
 therefore has six references and six queries; the other thirteen have eight
 and four. Every reference date precedes that writer's first query date.
 
-## Frozen evaluation
-
-The three evaluated 3,557-coordinate models retain their Blog-trained vocabulary, numerical scales, coordinate multipliers, family weights, spline and temperature. spaCy 3.8.16 with `en_core_web_sm` 3.8.0 supplies
-annotations; Rust extracts features and scores profiles. References average
-articles within dates and then dates within writers. The gallery contains all
-fourteen writers for every query.
-
-| Score | Top-1 | Top-5 | Mean reciprocal rank |
-| --- | ---: | ---: | ---: |
-| Combined frozen model | 73.81% | 92.26% | 0.8208 |
-| Complete word + word-bigram family terms | 77.98% | 93.85% | 0.8455 |
-| Complete grammar family terms | 39.88% | 80.36% | 0.5693 |
-| Untrained unigram Hellinger control | 72.02% | 92.26% | 0.8117 |
-
-Metrics average queries within writers, then writers, then the three seed
-summaries. Exact ties receive their expected top-k and reciprocal-rank credit.
-All 168 articles parsed successfully, all fourteen reference profiles were
-available, and all 58 queries were scored in every variant. The complete-family
-ablations remove terms without renormalizing or refitting. Across all 2,436
-query/target/seed pairs, their sum reproduced the full score within
-`2.85e-14`. The unigram control uses an independent, untrained distance.
-
-The [evaluation plan](../experiments/global-voices-transfer-v1/evaluation-plan.json)
-binds the input, models, source, parser and executable.
-The [result JSON](../experiments/global-voices-transfer-v1/report.json) includes
-per-writer and per-seed metrics and complete coverage counts. Annotation errors
-and successful parses are cached separately; an interrupted run preserves both.
-An unavailable reference would disable the entire affected gallery rather than
-silently remove a difficult writer.
-
 ## Implications for miner data
 
 This screen establishes a usable local attributed-author sample. It does not
@@ -105,47 +70,3 @@ published in this repository carry that attribution in `NOTICE`. Source URLs, wr
 hashes appear in the [metadata-only manifest](../experiments/global-voices-transfer-v1/source-manifest.json);
 article text and profiles remain ignored locally.
 [Publisher attribution policy](https://globalvoices.org/about/global-voices-attribution-policy/).
-
-Regional beats, subject vocabulary, dates and editorial practice can all aid
-retrieval. We checked exact and whitespace-normalized duplicates, not semantic
-near-duplicates or matched topics. Fourteen candidates also make this gallery
-easier than the earlier 100-author Blog galleries, so 73.81% cannot be compared
-directly with their 56.30%. The same article extraction applies to every variant,
-but removing quoted paragraphs may affect each feature family differently.
-
-Keep the current model unchanged. Before selecting a commercial starter model,
-qualify more independent writers and test same-topic negatives and different-topic
-works by the same writer. Learn any revised weighting on separate training
-authors, then test on new writers and another register. Transformation and writing
-improvement still require consented or otherwise permitted editing pairs, protected
-claims and independent preferences. Retrieval scores supply none of those labels.
-
-## Reproduction
-
-From the repository root, collect under ignored `data/`:
-
-```sh
-cargo run --example collect_global_voices -- collect \
-  --plan experiments/global-voices-transfer-v1/collection-plan.json \
-  --out data/author-corpora/global-voices-v1/collection-v1
-```
-
-Add `--cache-only` to re-extract the saved responses without network access.
-Live archive pages can change; reproducing the reported sample requires the
-hash-bound saved responses, not merely repeating the URLs. Then run:
-
-```sh
-cargo run --release --manifest-path grammar/Cargo.toml \
-  -p grammar-eval --example author_transfer -- \
-  --input data/author-corpora/global-voices-v1/collection-v1/transfer.jsonl \
-  --models FROZEN_MODELS/metric-seed-0.json \
-  --models FROZEN_MODELS/metric-seed-17.json \
-  --models FROZEN_MODELS/metric-seed-29.json \
-  --out data/author-corpora/global-voices-v1/transfer-v1
-```
-
-The models remain local because this experiment uses the noncommercial Blog
-Corpus research baseline. No LLM generation, Pangram call or optimizer step was
-used. Formatting, tests and Clippy passed in both Rust workspaces. Two focused
-collector tests cover attribution roles and paragraph extraction; scoring also
-checks every observed family decomposition during the experiment.

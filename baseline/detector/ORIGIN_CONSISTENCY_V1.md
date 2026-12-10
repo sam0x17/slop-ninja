@@ -3,8 +3,7 @@
 This experiment tests whether explicit agreement across recorded model revisions
 improves A beyond supervised training on the same examples. The earlier
 [diagnostics](A_ROBUSTNESS.md) show weak transfer to Pangram on optimized text,
-generator/profile gaps, and inadequate long-document training coverage. The
-small fixed grammar pilot did not reproduce the failures. This first ablation
+generator/profile gaps, and inadequate long-document training coverage. This first ablation
 uses existing style revisions; it does not fill the length or generator gaps.
 
 ## Inputs and pairing
@@ -77,8 +76,7 @@ These checks establish execution behavior, not detector quality.
 Keep both candidates regardless of which looks better. Compare binary loss,
 human false positives, model sensitivity and calibration against frozen V6.
 Use the existing R0/R1/R2 and Phi-4 evaluation archives, the separate human-root
-cohort, the 96 hosted captures with saved Pangram annotations, and the reviewed
-grammar stress pilot. These are previously inspected diagnostics. They remain
+cohort and the 96 hosted captures with saved Pangram annotations. These are previously inspected diagnostics. They remain
 excluded from gradient updates but cannot supply a fresh confirmation claim.
 Keep source-family dependence and failed or unsupported observations explicit.
 

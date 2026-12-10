@@ -87,8 +87,7 @@ The frozen design uses seeds 17, 29 and 41, twelve epochs, logical batches of 64
 AdamW at 0.0003 for the shared heads and 0.00001 for the adapted final block.
 Layers 0–20, final normalization and the existing prediction head remain frozen.
 Origin, bounded share and both conditional attribution heads use one shared
-768-dimensional representation. CFG coordinates are zero in both conditions;
-this is not another CFG representation comparison. Every source work has equal
+768-dimensional representation. Every source work has equal
 loss mass, with balanced origin cells within it. The original twelve works no
 longer receive a special half of the expanded training loss.
 
@@ -305,8 +304,7 @@ probabilities, not Pangram-native confidence or share ground truth. No model,
 threshold or mapping was reselected.
 
 The bounded experiment supports a modest balanced improvement from adapting
-V6's final block, not parity or useful general attribution. It supplies no new
-CFG benefit evidence because CFG coordinates remain zero. The complete paired
+V6's final block. The complete paired
 comparison still favors Pangram under both declared Brier weightings. Further
 acquisition emphasizes independent works, varied generators and source-compatible
 free-form rewrite instructions; collection is separate from fitting. Any next
@@ -347,12 +345,6 @@ grammar/target/release/examples/audit_last_block_evidence \
   data/grammar-private/a-encoder-stage3-20261026 \
   data/grammar-private/a-encoder-stage3-20261026/new-evidence-audit.json
 ```
-
-[Persistent CFG evidence](a-data-storage.md) is now cached independently of
-fitting: exact-text vectors are bound to the frozen parser/feature profile, and
-compressed source/forest archives support later reuse. This backfill does not
-alter the current comparison's constant-zero CFG coordinates. The already
-evaluated Test is queued separately for preservation, without opening a new holdout.
 
 The reusable model entry points are
 `grammar/crates/grammar-eval/python/last_block_a.py` (qualification),

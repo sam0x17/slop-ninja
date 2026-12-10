@@ -68,8 +68,7 @@ The acquisition produced all 26 manifest records (18,057,446 raw
 text bytes). The separate extractor produced 40 non-Test records, with no
 failures and `test_text_opened: false`: eight reference excerpts and 32 query
 excerpts. Twelve Test excerpts from six works were opened only after feature,
-model and calibration selection froze. Their results and derived-text provenance
-are described in the [supervised baseline report](../grammar/crates/grammar-a-baseline/SUPERVISED_BASELINE.md).
+model and calibration selection froze. The [released source snapshot](../datasets/a-supervised-20261026-v1/README.md) records the derived-text provenance.
 The source-manifest SHA-256 is
 `61e6a210da4ef4667213a4f9996f0de23fe14663bf2089ffdfd25c12a4a4de4d`.
 Catalog extents differ from downloaded sizes for PG 161 (+10 bytes), PG 730

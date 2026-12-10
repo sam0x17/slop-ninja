@@ -32,13 +32,7 @@ Dev-iter ones) and passes a package-corpus scan. Paid A serves a published,
 qualified artifact (R0, whose package testnet-v0.1.0 publishes).
 Update the whitepaper's baseline evidence at meaningful evaluated milestones,
 not after every experiment. Keep both A and B's measured limits explicit.
-Whitepaper draft 0.66 and `docs/cloudflare-subnet-draft.md` describe the current plan: launch A
-alone; B transformation and C (shared contributions to the grammar B uses)
-activate separately, each by its own decision, and C may activate before B so
-the grammar can grow first. A reads raw text; the native CFG is a later B input
-for edit units and revision guidance, with grammar-level writer-style features
-a candidate B input qualified on B's own evidence. Present CFG in public pages
-and docs as later B work, not as part of A.
+Whitepaper draft 0.67 and `docs/cloudflare-subnet-draft.md` describe the A-first launch. A reads raw text. B transformation requires its own evaluation and activation decision.
 Testnet (subnet 601) runs for several months before the mainnet subnet is
 registered, with admission open to every registered hotkey. Testnet subnet
 pages live under `/testnet/<page>`, their unprefixed paths reserved for
@@ -116,10 +110,9 @@ and R_0 is now its predecessor. Reference changes follow cohort promotion or a
 signed operator reference decision with a recorded reason. Mainnet opens a fresh
 chain record whose first reference is the one testnet then holds, with no
 predecessor; reference decisions remain available there.
-Faithful word-level explanations are later A extensions; grammar-level
-explanations belong to later B revision guidance.
+Faithful word-level explanations are a later A extension.
 The launch A input contract is raw text: miner artifacts are text models (ONNX
-graph plus fixed tokenizer) and cohorts feed canonical text, not CFG vectors.
+graph plus fixed tokenizer) and cohorts feed canonical text.
 The manifest's allow-list names three graph classes: R0's ModernBERT-base
 architecture; the same architecture exposing its final-norm token states to a
 token-level span head; and a tower class adding trained copies of encoder
@@ -134,14 +127,6 @@ schemas, with no separate byte cap.
 The allow-list widens only by a versioned manifest. Avoid arbitrary caps that
 can strand the subnet: derive any needed limit from structure and version it in
 the manifest, never hard-wired.
-A does not use CFG inputs: CFG-only inputs failed their first real-data test,
-text+CFG fusion gave only a small, uncertain gain, and CFG writer vectors
-scored below the A encoder and added little on top of encoder plus stylometry
-(`docs/cfg-vector-viability.md`, `docs/a-v6-cfg-fusion.md`,
-`docs/cfg-vs-encoder-results.md`). The grammar work continues for later B
-(edit units and revision guidance, with grammar-level writer-style features a
-candidate input) and for C; qualify each use on its own evidence and keep the
-dated results.
 Attribution returns conditional human and model results with role involvement
 probabilities, without a presence cutoff. When no named profile for a role
 qualifies, return `other_human` ("Other human") or `other_ai` ("Other AI").
@@ -152,7 +137,7 @@ regardless of predicted probability; conditional results for absent roles
 do not themselves assert a false attribution.
 The main eventual human-attribution workflow uses a customer's own samples to
 construct a private writer profile from the A encoder plus stylometric features
-(function words and character n-grams), with no CFG channel, initially
+(function words and character n-grams), initially
 proposing a normalized weighted mean under a qualified versioned pooling
 contract. A learned matcher on fresh authors, with thresholds
 measured on withheld writers and real style-transfer data, is the next
@@ -173,9 +158,7 @@ an authorship probability. Trusted preprocessing still reads samples and editing
 still needs source prose. Samples and profiles stay private, with no miner access,
 automatic public enrollment, or automatic training reuse. Pooling viability and
 the target-voice revision workflow remain future qualifications.
-C credits accepted grammar contributions once. It supports the grammar later B
-uses and activates by its own decision, which may precede B's; B's revised
-mechanism mapping must then also place C's credit. Pilot scoring is coordinator-led.
+Pilot scoring is coordinator-led.
 A rewards use `reward-v2`: the `reward-v1` band rule selected on
 2026-10-30 (whitepaper Section 5), computed from quantized scores under
 `quant-v1` (approved 2026-11-04), with its lagged-payout, fallback-assumption,
@@ -397,10 +380,10 @@ by Rust; the A training, export, final-block, spans and Tier C recipes and their
 no current check, recipe or cited evidence uses. Keep corpus handling, feature
 extraction and vector geometry in Rust.
 
-Run CPU-heavy builds, parsing, tests, and corpus audits on the build host that
+Run CPU-heavy builds, tests, and corpus audits on the build host that
 owns the checkout, not on CI. Use durable
 task-owned jobs with explicit memory limits and zero swap; start with one Cargo
-job and one parser worker. Reuse a build directory only for its own checkout.
+job. Reuse a build directory only for its own checkout.
 Check headroom before increasing concurrency, leave unrelated processes alone,
 and clean exact task-created temporary paths after checking live dependencies
 and retaining bounded useful results. The repository has no CI.
@@ -411,8 +394,7 @@ generated from scratch. A low detector score does not establish fidelity,
 readability, human authorship, or performance on unseen sources.
 
 B must support long multi-paragraph documents, including book-length customer
-jobs. Word, phrase, clause and sentence repairs are edit units; the native
-grammar types them, and the assembled document is the evaluation unit. Test chapter and section boundaries, long-range claim
+jobs. Evaluate the assembled document. Test chapter and section boundaries, long-range claim
 and terminology consistency, and the target voice across the work. Do not infer
 document success from isolated sentence or section scores. Keep all text covered,
 record model context limits, and distinguish window diagnostics from calibrated
@@ -434,7 +416,7 @@ original evidence; consult the compression migration map for their new aliases.
 
 Private correspondence and coursework, extracted passages, identifying source
 manifests, fitted profiles, and derived candidate texts stay in ignored
-`data/grammar-private/`. Do not commit them or use their sentences in public
+restricted local storage. Do not commit them or use their sentences in public
 fixtures or documentation. Public examples must be synthetic or separately
 authorized. Preserve provenance and group excerpts from one work together.
 
@@ -444,25 +426,9 @@ separate across fitting and evaluation. Date-based exports still need usable
 dates for their declared chronological split. Keep corpus discovery notes and
 downloaded samples in ignored `data/author-corpora/`.
 
-The independent `grammar/` Cargo workspace hosts the parser-free A crates
-(`grammar-a-*`, `grammar-cc-human`), the spaCy-based feature crates and the
-public A training recipe in `grammar/crates/grammar-eval/python/`. The native
-grammar for later B work is not yet included in this repository
-(`grammar/README.md`).
-Keep parsing adapters separate from Rust syntax, word counts, feature extraction,
-geometry and rewrite rules. Version changes to feature meanings, denominators,
-rules and geometry. Compare all candidate points in the same frozen space; a
-distance improvement never certifies meaning preservation or detector success.
-
-For native CFG campaign work, review documents in isolated agent contexts, propose reusable grammar changes,
-and merge reviewed batches. Preserve exact text, informal usage, ambiguity,
-and private-source restrictions. Track mechanically complete documents and
-reviewed ambiguity choices separately. Keep compact parse caches and grammar
-item dependencies so changed parses can be inspected and affected samples
-replayed. No Docker, certification quorum, or platform replay gate belongs to
-this development loop.
+The independent `grammar/` Cargo workspace hosts the A crates, corpus tools and public training recipe in `grammar/crates/grammar-eval/python/`. Version changes to feature definitions and tokenization.
 
 For Rust changes, run focused tests and relevant checks on the build host. Avoid full
 workspace formatting or test sweeps for a small document batch. Broaden testing
-when parser-wide changes or failures justify it. Do not issue live model or
+when a shared implementation changes or a focused test fails. Do not issue live model or
 detector calls from automated tests.

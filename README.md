@@ -47,12 +47,10 @@ an entrant beats it by the required margin, no miner earns and the pool burns.
 | --- | --- | --- |
 | **A**&nbsp;·&nbsp;Detection | Rewards text models that estimate AI share, AI-involvement confidence and human/AI attribution. | Live&nbsp;on testnet |
 | **B**&nbsp;·&nbsp;Transformation | Transforms writing toward a target voice the user chooses, keeping meaning, readability and tone. | Planned |
-| **C**&nbsp;·&nbsp;Shared grammar | Credits accepted, reusable contributions to the grammar that *B* uses, once each. | Planned |
 
-*B* and *C* activate separately. *B* is trained adversarially against *A* and
-uses the native English grammar (CFG) to define its edit units.
+*B* requires separate activation. It trains against public detectors and evaluates revisions on whole documents.
 
-The [whitepaper](whitepaper/slop_ninja.pdf) (draft 0.66) describes the full
+The [whitepaper](whitepaper/slop_ninja.pdf) (draft 0.67) describes the full
 design, its trust model and its evidence boundaries.
 
 ## Testnet status
@@ -124,7 +122,7 @@ reports go to the **Issues** tab; security problems go to the private contact
 | Path | What it holds |
 | --- | --- |
 | [`subnet/`](subnet/README.md) | The native Rust miner and validator clients, the protocol crate, and the Cloudflare Workers coordinator, admission, generation and publishing services. |
-| [`grammar/`](grammar/README.md) | The parser-free *A* crates (baseline, training data preparation, Common Crawl stock), the spaCy feature crates and the public *A* training recipe and exporter. The native English grammar for later *B* work is not yet included. |
+| [Detection training and data tools](grammar/README.md) | The A baseline, training data preparation, Common Crawl sampler, training recipe and exporter. |
 | [`inference/`](inference/) | *A* inference: the V6 CPU reference and the Cloudflare Container server. |
 | [`baseline/`](baseline/) | The [V6 reference detector](baseline/detector/README.md) and its released evidence, and the [*B* research baseline](baseline/transformer/README.md). |
 | [`datasets/`](datasets/README.md) | Published corpus snapshots with exact text, provenance, source licences, fixed splits and checksums, in zstd storage. |
@@ -153,7 +151,7 @@ from their compressed Git storage (see [dataset storage](tools/dataset-storage/R
 cargo run --release --locked --manifest-path tools/dataset-storage/Cargo.toml -- restore .
 ```
 
-The grammar workspace, which holds the parser-free *A* crates, is separate:
+The Rust workspace for *A* training tools is separate:
 
 ```sh
 cd grammar
@@ -194,8 +192,7 @@ records, and the dataset record files and capture audit noted in
 [datasets/README.md](datasets/README.md)): their checksums, sizes and record
 digests were updated wherever they are cited, together with the digests of the
 files that cite them. Release bundles and model weights cited as releases are
-not part of this repository. The grammar workspace's native grammar is not yet
-included; see [grammar/README.md](grammar/README.md).
+not part of this repository.
 
 </details>
 

@@ -547,12 +547,12 @@ spelling. `canonical::encode` writes a value in a role's layout for tools.
 
 | File | Schema | Pinned |
 |---|---|---|
-| `contract.json` | `slop_ninja_full_a_contract_v2`, all 17 fields typed, the embedding normalization's 22 fields typed | input mode `text`; raw dimension 768; 2,048 tokens including specials; no truncation; origin order human_only, model_only, mixed; span coordinates `utf8_byte_offsets_in_exact_final_text`; span label policy `slop_ninja_token_span_label_v1`; 1,820 zero CFG coordinates; the AI roster rule; an empty human roster; the 33 AI profile names ([listed below](#ai-profile-names), pinned by digest); normalization schema and dimension; `final_test_opened` false |
+| `contract.json` | `slop_ninja_full_a_contract_v2`, all 17 fields typed, the embedding normalization's 22 fields typed | input mode `text`; raw dimension 768; 2,048 tokens including specials; no truncation; origin order human_only, model_only, mixed; span coordinates `utf8_byte_offsets_in_exact_final_text`; span label policy `slop_ninja_token_span_label_v1`; 1,820 fixed zero coordinates; the AI roster rule; an empty human roster; the 33 AI profile names ([listed below](#ai-profile-names), pinned by digest); normalization schema and dimension; `final_test_opened` false |
 | `heads.json` | `slop_ninja_full_a_heads_v1`, R0's schema (the heads runtime also reads v2, which adds the spans token head; the spec does not admit it) | architecture 2588, 768, 64, 768, 0 human and 33 AI profiles; supervision keys; each weight's shape matches its values, which are finite |
 | `calibration.json` | `slop_ninja_full_a_calibration_v2`, all 20 fields typed, including the fit report, its policy and both role records | complete; fit split `cal`; map `isotonic_v1_clipped` with its algorithm and interpolation; the policy `slop_ninja_involvement_calibration_policy_v3` with its primary, fallback, selection, bound and temperature rule; knots exactly `{involvement, rows, score, weight, weighted_positives}`, sorted, monotone and inside `[lo, hi]` (heads runtime); at most `cal_rows` knots; report support summing to `cal_rows`; `final_test_opened` false |
 | `manifest.json` | `slop_ninja_full_a_export_v2`, all 22 fields and the 22-field fit binding typed, with the arm definition typed as the trainer validates it | complete and calibrated; the arm definition's value rules; the file names of heads, contract and calibration |
 
-The contract's 1,820 CFG coordinates are pinned at zero and carry no input;
+The contract's 1,820 padding coordinates are pinned at zero and carry no input;
 *A* reads raw text.
 
 `cal_rows` is the miner's own count, so "at most `cal_rows` knots" does not

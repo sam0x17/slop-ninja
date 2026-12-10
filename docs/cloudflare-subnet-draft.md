@@ -1,7 +1,7 @@
 # Draft Cloudflare subnet design
 
 Draft 0.42, November 16, 2026. Implementation design notes accompanying
-[whitepaper draft 0.66](../whitepaper/main.tex). Both describe a proposal;
+[whitepaper draft 0.67](../whitepaper/main.tex). Both describe a proposal;
 neither establishes a deployed or qualified subnet.
 
 The [implementation plan](subnet-implementation-plan.md) defines the build
@@ -17,11 +17,7 @@ Fresh held-out evaluation must establish any improvement in either mechanism.
 *A* launches first as the initial evaluator
 and detection service; launch order does not change the main product objective.
 
-The subnet has three logical mechanisms: *A* for AI detection through origin
-and author attribution, *B* for transformation, and *C* for shared
-contributions to the native grammar (CFG) that later *B* work uses. *A* reads
-raw text and does not use the CFG. Launch includes *A* alone; *B* and *C*
-require separate activation. SlopNinja operates the customer
+A detects AI involvement and attributes writing from raw text. B revises writing toward a target voice. Detection launches first. SlopNinja operates the customer
 API and executes *A* artifacts in its own account. The proposed later *B* service
 uses private LoRA adapters in miner-owned Cloudflare accounts, with miners
 paying those inference bills and our runtime controlling the document workflow.
@@ -60,9 +56,7 @@ cohort advancement, scoring, service, upgrades, or recovery.
 
 Launch evaluates English documents, with document-level scores and AI span
 localization. Multilingual detection rewards and broader length classes each
-need qualified data and workload profiles. For later *B*, *C* may improve
-parsing of informal English and embedded foreign or technical material. *A*
-reads raw text, so grammar coverage does not change its detection capabilities. The later cleanup product follows the customer's brief
+need qualified data and workload profiles. The later revision product follows the customer's brief
 and preserves meaning; a lower detector score never changes production history.
 
 The privacy requirement is that miners cannot retrieve customer prompts or
@@ -137,18 +131,7 @@ the coordinator's evaluation and row; anyone can recompute the row from the
 public quantized results, which checks reward arithmetic, not model predictions
 or linguistic judgments. Native consensus still determines actual payouts.
 
-*A*, *B*, and *C* name logical workstreams. The current
-[native mechanism documentation](https://www.bittensor.com/docs/guides/subnets#mechanisms)
-supports two mechanisms. *A* alone uses one native mechanism; a second can
-carry *B* or *C*. *C* may activate before *B*, so *B*'s activation plan chooses
-a mapping that also places *C*'s credit. No third native mechanism is assumed.
-
-A proposed *C* miner contributes public, reusable grammar or lexical
-improvements to the shared grammar used by later *B* work. Accepted
-contributions earn credit once; continued use does not earn recurring credit.
-The admissible contribution format, correctness tests, attribution, and award
-sizes remain to be defined. Grammar size by itself is not a proposed quality
-measure.
+A uses one native mechanism. A later B activation requires its own mapping to chain mechanisms.
 
 The detailed *B* hosting, rewrite benchmarks, mandatory *A*-to-*B* service, and
 private-result rules below remain later-phase proposals. They are not launch
@@ -160,10 +143,7 @@ applies before *B* activates. Absent duties must not require a positive ticket
 count or fabricated service successes for *A* eligibility.
 The launch input contract is raw text and the reward rule is `reward-v2` with
 score quantization `quant-v1`; gate
-thresholds still await qualification. The grammar version policy belongs to
-later *B* and *C* activation.
-*C*'s contribution contract and allocation must be settled before its later
-activation. Paid-use credit for centrally hosted *A* would reward the model
+thresholds still await qualification. Paid-use credit for centrally hosted *A* would reward the model
 contributor; SlopNinja pays serving costs. Its inclusion and rate remain open.
 
 The coordinator decides when *A* is good enough to sell. Qualification for
@@ -177,8 +157,7 @@ benchmark scores retroactively.
 Opening paid inference and introducing paid-use emissions are separate choices.
 Sales can operate with quality-only emissions (`f = 0`). Any nonzero `f`
 requires model-credit attribution, self-purchase controls, caps, and unused-pool
-handling before activation. *C* starts inactive (`c = 0`); no activation date or
-live reward share is selected for it.
+handling before activation.
 
 ### One A model for AI detection and attribution
 
@@ -226,10 +205,7 @@ Binary labels supervise confidence. Controlled partial rewrites provide
 fractional share labels: final words in recorded model-produced replacements
 divided by all final-document words under a fixed counting convention.
 A complete rewrite of a human source can have 100% replacement-span share while
-retaining mixed production history. The
-[controlled replacement-span experiment](cfg-vector-viability.md#controlled-replacement-span-experiment)
-defines that design and its limits, and the
-[spliced-rewrite span data](a-spans-data.md) supply *A*'s current share and span
+retaining mixed production history. The [spliced-rewrite span data](a-spans-data.md) supply the current share and span
 supervision. Both scores need workload-specific
 qualification. Confidence Brier is the reward; share accuracy is a
 qualification gate with no reward weight.
@@ -260,30 +236,20 @@ and character n-grams), then pools them into one private writer profile under a
 qualified, versioned pooling contract. A normalized weighted mean is the
 proposed starting point; the pooling rule, per-work weights, missing-feature
 masks, feature definitions, and encoder version are versioned and qualified.
-The proposed profile has no CFG component (on top of encoder plus stylometry,
-CFG added +0.0015 verification AUC; below). CFG writer-style features remain a
-candidate *B* revision input, qualified separately. The matcher
+The matcher
 consumes the profile instead of raw reference prose. Upstream preprocessing
 still reads the samples. Test sensitivity to sample length, topic, register,
 and heterogeneous writing; a single average may discard useful variation.
 
 No profile type is yet qualified to back `provided_writer` or *B*'s author-fit
-feedback. In the October 31, 2026 [writer-profile comparison](cfg-vs-encoder-results.md)
-on writers neither system had seen, unlearned R0-encoder profiles beat CFG
-writer vectors on verification (pooled AUC at five references 0.778 against
-0.743; difference −0.034 [−0.047, −0.022]), stylometry alone reached 0.828,
-and encoder plus stylometry 0.846. Fused with the encoder alone, CFG added
-+0.027 [+0.022, +0.032], less than stylometry's +0.069; adding CFG to encoder
-plus stylometry gained only +0.0015 [+0.0004, +0.0025] on the same writers. Even the strongest profile let
+feedback. In the October 31 evaluation of withheld writers, encoder plus stylometry achieved a verification AUC of 0.846. The strongest profile let
 42% of impostor trials pass at 90% of genuine ones, training thresholds missed
 their false-accept target on withheld writers, and every profile ranked
 rewrites toward a target near chance (mean per-target AUC 0.53–0.55). The next
 qualification is a learned matcher trained on fresh authors, with acceptance
 thresholds measured on withheld writers and real style-transfer data. Until a
 profile type passes it, neither `provided_writer` nor *B*'s author-fit feedback
-is offered. The grammar's planned use is later *B* work (edit units,
-writer-style guidance and grammar-level revision explanations), each qualified
-on its own evidence; *C*'s contributions target that grammar.
+is offered.
 
 Under the ordinary named-match rule, the customer-scoped profile can return
 `provided_writer`, displayed as "Provided writer". It reports a match to the
@@ -459,8 +425,7 @@ not itself change the reference; reference changes follow the rules under
 A further extension could highlight words and constructions that materially
 influence a score. Map explanations to source spans; test controlled changes and
 measure score responses with meaning and context controls. Check stability
-across harmless formatting. Grammar-level explanations, mapped to CFG
-productions, belong to later *B* revision guidance.
+across harmless formatting.
 Attention weights or generated explanations alone do not establish faithfulness.
 Such highlights explain a model calculation and do not prove that particular
 words were produced by AI. This extension is not an initial launch requirement.
@@ -469,28 +434,9 @@ words were produced by AI. This extension is not an initial launch requirement.
 
 The *A* input contract is raw text. Miner artifacts are text models: an ONNX
 graph, a fixed tokenizer, heads, and calibration. The cohort input profile is
-canonical text, not CFG vectors. The launch model, `Faux` (recipe `E1aux`) seed
+canonical text. The launch model, `Faux` (recipe `E1aux`) seed
 17, is a text-only ModernBERT-base fine-tuned from V6 on raw tokens
 ([release candidate](a-baseline-release.md)).
-
-*A* does not use CFG-derived inputs. A CFG-only detector failed its first
-real-data test: on 102 Test documents, CFG-only shared models had
-involvement Brier 0.126–0.134 against 0.096 for mapped Pangram, with human
-false-positive rates at 0.5 of 67–87% ([viability experiment](cfg-vector-viability.md)).
-Adding CFG to frozen text features gave only a small, uncertain Development
-gain, 0.048–0.057 against 0.052–0.058 for text alone
-([fusion pilot](a-v6-cfg-fusion.md)). Those inputs were pooled grammatical-leaf
-counts; ordered and tree-aware CFG representations remain untested. CFG writer
-vectors also scored below the encoder as writer profiles (above), so private
-writer profiles do not rest on CFG. The grammar work continues for later *B*
-(edit units, writer-style guidance, revision) and *C*'s contributions.
-
-No CFG input profile is planned for *A*. Any proposal would be a new frozen
-comparison against raw-text models on the same documents and splits, counting
-grammar-development sources as training exposure and keeping parse failures in
-the evaluation; the
-[viability note](cfg-vector-viability.md#measurements-and-decision) lists the
-measurements such a comparison needs.
 
 ### Training data and qualification
 
@@ -507,8 +453,7 @@ label. Keep weak historical-human proxies identifiable in every report.
 Split before vocabulary or feature fitting. Retain exact text, prompts where
 known, and collaboration/editing records; distinguish original writers from
 translators, coauthors, and quoted sources. Earlier references and later queries
-are required when claiming chronological transfer. Apply the same source-family
-and exposure controls to *C*'s held-out contribution tests.
+are required when claiming chronological transfer.
 
 The shared input profile fixes identity redaction and OOV handling before
 lexical features are constructed. Explicit author IDs, miner UIDs, assignment
@@ -582,14 +527,11 @@ manifest. The cap bounds learned capacity (an estimated 40–72 MB: 160M
 parameters at the measured 2–3.6 bits per parameter, and up to about 78 MB in
 the tower class) available for memorizing
 human text, and an embedded text index or lookup table fails
-admission. Upstream preprocessing, and for later *B* parsing and resolution,
-still sees the text and needs its own fixed policy and contamination checks.
+admission. Upstream preprocessing sees the text and needs a fixed policy and contamination checks.
 
 The paper's proposed 50-writer acquisition pilot and larger 500-writer cohort
 remain possible ways to obtain stronger labels and multiple independent works.
 They are unfunded targets, not collected data or prerequisites already satisfied.
-The [CFG viability note](cfg-vector-viability.md#available-evidence-and-its-limits)
-records the writer data available on its date.
 
 ### The A cohort round and `reward-v2`
 
@@ -1417,8 +1359,7 @@ submission. A cached block height cannot keep an authorization alive indefinitel
 Persist the cohort ID, phase, manifest, roster and artifact bindings, task IDs,
 completed and outstanding work, remaining active scheduling budgets, scores, and
 weight-submission receipts before dependent actions. Keep the data and model
-artifacts needed to resume, and for later *B* work its selected parses and
-nondeterministic resolver outputs. Incomplete-cohort records
+artifacts needed to resume, including recorded revision candidates and decisions. Incomplete-cohort records
 have no automatic cleanup or expiry based on elapsed tempos. Backups and a
 restart rehearsal must demonstrate recovery of this state; a local process's
 memory or an unverified "sent" flag is insufficient.
@@ -1668,7 +1609,7 @@ entrant's artifact on the control document are named exceptions too: they
 run only on fixed control text, never feed a score, and write no receipt.
 Every attempt on cohort or held-out text keeps its receipt. Bind deployment,
 invocation and attempt IDs, model/version, status, usage, and private-content
-commitments. Exclude prompts, responses, held-out labels, parsed features, and
+commitments. Exclude prompts, responses, held-out labels, derived features, and
 commitment openings. Receipts are coordinator-private audit evidence: they are
 never published or sent to validators, because an attempt's outcome class can
 depend on hidden documents that an entrant's artifact can probe. Receipts are
@@ -1863,55 +1804,6 @@ the current result, pause for an explicit correction decision that accounts for
 any weights already submitted. Missing evidence is a recovery problem, never
 permission to silently declare a cohort complete.
 
-### Later C contribution rounds
-
-An optional *C* round would accept bounded public data patches against a fixed
-parent grammar, the grammar that later *B* uses for edit units and writer-style
-guidance, with lexical/form changes, reusable structural productions, and
-authorized examples. The coordinator would review the linguistic claims,
-measure transfer to held-out documents, replay affected prior interpretations,
-and check interactions when patches are combined. A changed old parse is a
-review question, not an automatic regression. Informal constructions and
-misspellings need accurate analysis rather than rejection as bad English.
-
-Contribution credit should distinguish newly correct coverage from improved
-analysis of already parseable text. Bare acceptance, catch-all productions,
-added bytes, and rule count cannot establish either. The main coverage statistic
-remains the fraction of complete documents with accepted analyses; partial gains
-and reduced ambiguity are separate evidence. Freeze resource limits and measure
-cost so an apparent gain cannot come solely from removing parser limits.
-
-Accepted *C* patches would enter a subsequent shared profile. Each accepted
-contribution receives credit once, recorded by contribution identity and credited
-recipient, and becomes ineligible for new credit after settlement. Continued
-use, re-submission, or re-release in a later grammar version earns no second
-award. Before live *C* rewards, choose how overlapping proposals share credit,
-how regressions and interaction failures are adjudicated, and the settlement
-epoch and award calculation. An unremunerated scored pilot can test that rule
-before activating a second native mechanism. No live *C* allocation is selected
-here. `K_i` below includes only previously uncredited accepted contributions
-assigned to that settlement epoch.
-
-If *C* later activates, a candidate mapping is native mechanism 0 for
-*A* quality and any paid-use credit, and native mechanism 1 for *C*. Under Yuma
-Consensus the UID limit times the mechanism count may not exceed 256, so a
-second mechanism halves the subnet's UID slots to 128. *C* may activate before
-*B*; *B*'s revised mapping must then also place *C*'s credit. Let `c` be
-the fraction of total miner emissions assigned to *C* and `f` the total fraction
-assigned to paid *A* use, with `c + f <= 1`. With separately normalized quality,
-usage, and grammar-credit distributions `Q_i`, `I_i`, and `K_i`, the intended
-allocations before reward caps and the handling of zero-work usage pools are:
-
-```text
-A allocation_i = (1 - c - f) * Q_i + f * I_i
-C allocation_i = c * K_i
-```
-
-The native *A* share is `1 - c`, so its submitted distribution divides the first
-line by `1 - c`; this mapping requires `c < 1`. Launch sets `c = 0`. This does
-not select `f` or a later `c`, a cap, or a fallback, and native consensus still
-determines the final payouts. Adding *B* requires a revised mapping before activation.
-
 ## Ownership and execution
 
 | Component | Owner and operator | Responsibility |
@@ -1920,7 +1812,7 @@ determines the final payouts. Adding *B* requires a revised mapping before activ
 | Private LoRA and Workers AI account | Miner; execution by Cloudflare | Upload the adapter, keep it private, maintain billing and capacity, grant SlopNinja Workers AI Read access. |
 | Customer API and MCP interface | SlopNinja Workers | Authentication, quotes, reservations, submission, status, and result retrieval. |
 | Public *A* models | SlopNinja runtime on Cloudflare | Run admitted raw-text artifacts for evaluation and detection jobs. |
-| Later *B*: CFG parser and resolver, private *B* ranker, edit search | SlopNinja runtime on Cloudflare | Parse sources into edit units, propose and assess edits, enforce bounds, select the final document. |
+| Later *B* revision search and private ranker | SlopNinja runtime on Cloudflare | Propose edits, assess the revised document, enforce bounds and select the result. |
 | Job state, credentials, encrypted documents, receipt signer | SlopNinja Workers, Durable Objects, and private storage | Durable processing, restricted content access, delivery, and accounting. |
 | Benchmark evaluation and lead validator | SlopNinja Workers coordinator; other Rust validators commit its signed row | Hidden evaluation, exact scores, and receipts stay in the coordinator. Other validators verify the signed row and commit it in parallel; the coordinator signs, submits, and recovers its own chain work serverlessly and later certifies its finalized row. Later *B* review authority remains to be chosen. |
 | Registry, burn records, and emissions | Subtensor and proposed coordination components | Bind identities and offers, anchor receipts and burns, apply qualified native emission rules. |
@@ -1937,7 +1829,7 @@ flowchart LR
     PAY -->|Reserve refundable funds| F[Payment custody]
     REG --> W
     W --> J[Coordinator: lead validator on Workers and Durable Objects]
-    J --> R[A scoring; later B: CFG, resolver, ranking]
+    J --> R[A scoring and later B ranking]
     SEC --> R
     R -->|Direct API with pinned adapter UUID| AI
     AI -->|Candidate edits and usage| R
@@ -2146,7 +2038,7 @@ during the tail of generation, and cold starts are accepted. The testnet roster
 is capped at 40 entrants; mainnet has no roster cap beyond the 256-UID space
 and no spending cap. Containers
 own no authoritative coordinator state or scheduling. Admission must qualify the
-entire model and scoring path, and for later *B* the parser and resolver, in
+entire model, scoring and revision path in
 these environments. Serving
 and benchmark execution never depend on a miner's or validator's local machine
 or a permanently running development-host process. Participant availability is
@@ -2201,7 +2093,7 @@ Each execution step must fit its
 Parallelism comes from more lanes, each a separate invocation with its own
 limits, not from more requests per invocation.
 The current 128 MB isolate limit includes Wasm allocations; a successful native
-run, such as of the later-*B* CFG parser, does not establish Workers compatibility. Workers code allocates only
+run alone cannot establish Workers compatibility. Workers code allocates only
 inside a bounded memory arena, following the rtao/rtao-rpc memory work: fixed
 Wasm linear memory sized from measured peaks plus versioned headroom; every
 decoder and parser checks a declared length against the arena budget before
@@ -2267,7 +2159,7 @@ inference credit for the model's author must use the explicit attribution policy
 described below.
 
 For *B*, the registered service is a complete pipeline. A private LoRA can
-propose typed edits from text. Every candidate is parsed and projected before
+propose edits to the source. Each candidate is assessed before
 the private numeric ranker selects among it and other candidates. The LoRA's
 raw-text judgment does not replace the ranker or independent preservation
 checks. A miner may improve the proposer, the ranker, or both within admitted
@@ -2280,8 +2172,7 @@ A later *B* version manifest binds:
 - Cloudflare account, full base-model ID, private adapter UUID, and config and
   weight digests checked during enrollment.
 - Private ranker digest and admitted architecture; public *A* artifact versions.
-- Grammar, lexical tables, ambiguity-resolution policy, vector projection,
-  prompts, edit schema, gates, search policy, and inference runtime version.
+- Prompts, edit schema, ranker, gates, search policy, and inference runtime version.
 - Decoding settings, input/output limits, maximum calls and candidates, timeout,
   workload profile, and benchmark record.
 
@@ -2341,14 +2232,13 @@ digests without asserting a measured-loader guarantee.
    Unsupported or oversized work is rejected under the quote's refund rule.
 4. **Execute.** An *A* job tokenizes the canonical text with the selected
    published artifact's tokenizer, runs it, and returns its origin, share, span,
-   and attribution outputs. A later *B* job parses the document, resolves
-   material ambiguity, constructs frozen numeric bundles, and uses a fixed target-writer profile and continuous *A* author-fit
+   and attribution outputs. A later *B* job uses a fixed target-writer profile and continuous *A* author-fit
    feedback to rank successive typed edit proposals. The categorical
    "Provided writer" result alone cannot rank improvements. Freeze the profile,
    evaluator, and calibration for the job. The source prose is still required
    for editing; target references reach the learned scorer as the derived profile.
    Call the selected LoRA as needed,
-   enforce edit schemas, reparse candidates, apply preservation and tone checks,
+   validate the edit schema, apply preservation and tone checks,
    then use the *B* ranker to select edits. The job stops at its agreed limits.
 5. **Check the assembled result.** For *A*, validate the output schema,
    probability normalization, percentage-score consistency, both conditional
@@ -2385,18 +2275,17 @@ and how delivery acceptance relates to the pre-burn refund window, must be
 fixed in the customer terms and state machine; the word "delivered" alone
 cannot authorize an irreversible burn.
 
-Unresolved parsing, exhausted ambiguity-resolution budgets, and failed required
-gates cannot silently produce a qualified score or revision. They yield an
+Exhausted edit budgets and failed quality checks cannot silently produce a qualified score or revision. They yield an
 explicit failure or an agreed diagnostic-only result, with the quote's matching
 payment rule. A launch detector-only job tokenizes the canonical text, runs the
-raw-text artifact without a parse, proposal, or ranking, and returns its
+raw-text artifact and returns its
 calibrated outputs; an input beyond the artifact's length limit is an explicit
 unsupported-length failure.
 
 Long jobs use the Workers/Durable Objects scheduler, with synchronous Workers AI
 calls for each bounded step. Queues carry job IDs; private document state remains
 in our account. Provider-side batch jobs or stored conversations are excluded because
-they introduce additional owner-readable result surfaces. Sentence-level parse
+they introduce additional owner-readable result surfaces. Sentence-level edit
 caches and bounded section generation support length, while final checks cover
 the assembled document. Book-length service launches only after its resource
 profile and quality have been measured.
@@ -2432,14 +2321,13 @@ or other resources embedded in a model response. MCP returns document data;
 it does not authorize commands or outbound actions suggested by that document.
 
 Miners can inspect account usage metadata and disable their own service. They
-must not obtain prompts, completions, author references, parsed vectors, or
+must not obtain prompts, completions, author references, document features, or
 customer document storage. SlopNinja logs IDs, usage, state transitions, and
 normalized errors. It disables content logging in Workers, traces, and support
 tools. Input and output storage is private, encrypted, tenant-authorized, and
-time-limited. Even parsed features can reveal content and receive the same
+time-limited. Even derived features can reveal content and receive the same
 access controls as text.
-*B*'s parsing and ambiguity resolution, including any LLM resolver, stay within the
-SlopNinja and Cloudflare trust boundary. Miners receive no resolver content.
+Revision proposals and rankings stay inside the SlopNinja and Cloudflare trust boundary.
 
 An adversarial adapter could encode prompt information in output length and
 expose bits through owner-visible token counts or billed usage. Security
@@ -2481,7 +2369,7 @@ private weights guarantee a durable competitive advantage.
 Cloudflare bills the account addressed by each direct Workers AI call. Later
 *B* miners pay their model-serving bills, including paid traffic and mandatory
 evaluation. SlopNinja pays to serve public *A* models on Containers, for any
-later resolver calls, parsing, and ranking, and for storage and coordination.
+later editing and ranking, and for storage and coordination.
 The principal of a paid job, a quoted and reserved workload, buys and burns
 alpha; the detection product's revenue goes into the public pot below instead.
 Miners receive quality emissions and, if activated,
@@ -2692,14 +2580,14 @@ API inference price in USD = M_price * C_model_ref
 ```
 
 `C_model_ref` includes the complete bounded workflow: the miner's proposer
-calls, centrally funded model calls for ambiguity resolution and semantic
+calls, centrally funded model calls for semantic
 checks, and any other learned inference needed to deliver the result. Keep
 miner and operator contributions separately reported. Numeric models running
 in Workers/Containers contribute their attributable runtime cost here; charge
 that cost once, not again as non-model orchestration. Token or neuron usage
 alone is not the dollar cost.
 
-`C_total_ref` additionally includes later *B*'s non-model parsing, orchestration,
+`C_total_ref` additionally includes later *B*'s orchestration,
 storage, delivery, payment/conversion expense, and expected retry/refund
 overhead not already counted. Set our `rtao-rpc` service fee to $0; retain chain
 transaction fees and the coordinator's RPC-call execution costs. Recompute
@@ -2726,7 +2614,7 @@ Cost calibration precedes choosing the live multiplier:
    Keep text out of the cost log and tag uncertain billing as unknown.
 2. Measure the complete qualified pipeline on a fixed, authorized workload set:
    short text, multi-paragraph documents, longer sections, and different
-   ambiguity/edit budgets. Measure cold/warm paths and realistic concurrency.
+   edit budgets. Measure cold/warm paths and realistic concurrency.
    Include every failed and retried attempt; one synthetic LoRA call does not
    measure the cost of a delivered revision.
 3. Reconcile provider usage with isolated billing records or charge deltas.
@@ -2746,7 +2634,7 @@ Cost calibration precedes choosing the live multiplier:
    estimates against held-out workload observations.
 
 The existing access probes establish neither production model quality nor this
-cost baseline. A representative proposer, resolver policy, and ranking/search
+cost baseline. A representative proposer and ranking/search
 profile must be selected before full calibration is possible. Publish the
 measured costs and assumptions; no dollar rate or optimal multiplier has yet
 been established.
@@ -2766,77 +2654,25 @@ to offer those prices.
 
 All amounts below are USD for one 1,000-word document. A launch detection job
 tokenizes the canonical text and runs the raw-text *A* artifact on a Cloudflare
-Container; it has no grammar parse and no language-model call. Its model cost is
+Container. Its model cost is
 the [October 29, 2026 Container measurement](a-container-serving.md#cost):
 $0.23-$0.34 of busy time per 1,000 documents at the 2,048-token limit, used as
 the bound for a 1,000-word document within that limit.
 
-The bounded revision scenario for later *B*, dated October 22, 2026, parses its
-source. Its model token budgets cover the combined calls in each role, including
-prompts and grammar choices, rather than just the customer's text. It uses these
-published
-[Workers AI tariffs](https://developers.cloudflare.com/workers-ai/platform/pricing/#llm-model-pricing):
-
-| Role | Model used for the cost calculation | Input per million tokens | Output per million tokens |
-| --- | --- | --- | --- |
-| Batched ambiguity resolution | `@cf/meta/llama-3.1-8b-instruct-fp8-fast` | $0.045 | $0.384 |
-| Edit proposer, tariff proxy only | `@cf/mistral/mistral-7b-instruct-v0.1` | $0.110 | $0.190 |
-| Independent preservation check | `@cf/meta/llama-3.3-70b-instruct-fp8-fast` | $0.293 | $2.253 |
-
-The proposer rate is a comparison point, not a quote for the tested private
-`mistral-7b-instruct-v0.2-lora`. Cloudflare describes
-[LoRA inference as free during beta](https://developers.cloudflare.com/workers-ai/features/fine-tunes/loras/);
-its eventual paid rate remains unknown. These tariffs establish neither model
-quality for the assigned roles nor private-adapter compatibility for other bases.
-Ignore free allowances and promotional credits when estimating sustained cost.
-
-Revision budgets 8,000 input and 1,000 output tokens for batched resolution,
-three proposer calls totaling 12,000 input and 4,500 output tokens, and a
-preservation check using 8,000 input and 600 output tokens. It adds $0.00002 for
-numeric scoring and ranking, an unmeasured allocation that predates the
-Container measurement. Apply a 1.25 multiplier to each model bill, detection
-included, as an assumed failure/retry allowance per delivered job.
+The detection cost below includes a 1.25 multiplier for retries per delivered job. A revision quote requires a measured implementation of proposal generation, ranking and preservation checks.
 
 | Service | Model cost per delivered job | Compute, storage, and delivery subtotal | API price at 25x model cost |
 | --- | --- | --- | --- |
 | Raw-text detection | $0.0002875-$0.0004250 | $0.0004-$0.0009 | $0.007188-$0.01063 |
-| Bounded revision | $0.008289 | $0.0106-$0.0112 | $0.2072 |
 
-Model costs and prices are displayed to four significant figures; the price
-calculation uses unrounded costs, including $0.0082885 for revision.
-
-The delivery subtotal includes the model cost and adds $0.0001-$0.0005 per
-detection or $0.0002-$0.0008 per revision for orchestration, storage, and
-delivery. Revision also assumes 60 seconds of non-model parsing/runtime on a
-warm container using one active vCPU, 6 GiB memory, and 12 GB disk, about
-$0.00215 at published
-[Container resource rates](https://developers.cloudflare.com/containers/platform/pricing/).
-The numeric inference allocations above are counted once, outside that
-non-model runtime budget.
+The delivery subtotal adds $0.0001-$0.0005 per detection for orchestration, storage and delivery.
 
 These subtotals exclude payment/conversion and chain fees, refund reserves,
 training, evaluation, external detector checks, and low-volume fixed costs.
 They are therefore below the fully loaded `C_total_ref`. An idle standard-2 to
 standard-4 Container instance costs $0.057-$0.113 per hour, and a cold start bills 5-15 seconds of
 awake time, so idle capacity can dominate per-job cost at low volume and needs
-allocation before pricing is set. All detection expenses fall to SlopNinja. In
-the revision scenario the miner's proposer bill is about $0.0027; SlopNinja's
-model and delivery costs are about $0.0079-$0.0085. Burned customer payments
-remain unavailable for those invoices.
-
-The revision runtime assumption has limited historical support. An earlier,
-unpublished benchmark of the native-grammar parser reparsed
-1,563 sentence candidates in 237 seconds with one cache-builder worker. Assuming
-40-50 candidates per 1,000 words gives roughly 6-8 seconds of warm parsing.
-That was an older grammar on Apple hardware, excluding startup and model
-resolution; it is not a current Cloudflare CPU measurement. Structural outliers
-and the size of the resolver's dependent choices can exceed the assumed budget.
-Revision cost is also sensitive to the resolver tier: a 70B resolver using
-20,000 input and 2,000 output tokens at the stated tariff would cost about
-$0.013 per job with the retry allowance, instead of $0.00093 for the batched
-8B budget, raising revision model cost to about $0.0203 and its price to about
-$0.508 at 25x. Measure escalation frequency and price difficult workloads
-within explicit bounds.
+allocation before pricing is set. SlopNinja pays detection expenses.
 
 The contemporary [Pangram API rates](https://www.pangram.com/solutions/api)
 provide this comparison at exactly 1,000 words:
@@ -2978,7 +2814,7 @@ required owner-controlled hyperparameter changes separately before live weights.
 | Miner training and development | Miner | Miner capital and any earned emissions; no reimbursement. |
 | Later *B* customer-serving model calls in a miner's account | Miner | Variable inference emissions; the customer payment is burned. No guaranteed per-job fiat recovery. |
 | Later *B* mandatory benchmark and service-test model calls | Miner | Cost of participation for potential quality emissions; no service fee or reimbursement. |
-| Our model calls, later *B* CFG parsing, scoring/ranking, storage, delivery, and coordination | SlopNinja | Explicit operating treasury, potentially funded by allocated owner proceeds or capital. |
+| Our model calls, scoring, ranking, storage, delivery and coordination | SlopNinja | Operating treasury, potentially funded by allocated owner proceeds or capital. |
 | SlopNinja RPC service access | No service charge | Provided by `rtao-rpc`; chain transaction fees and our own runtime costs remain separately budgeted. |
 | Payment processing, conversion/burn fees, service refunds, and uncovered disputes | SlopNinja | Operating treasury and funded reserves; provider-covered onramp fraud/disputes follow its contract. No deduction from the inference principal. |
 | Customer-authorized external detector check | SlopNinja's provider account | Separate disclosed customer pass-through budget and disclosure authorization. |
@@ -3010,8 +2846,7 @@ inference_pool = f * E_miner
 target_inference_reward_i = inference_pool * u_i / sum(u)
 ```
 
-The remainder funds quality and, if activated, *C* under the launch allocation
-above; *B* requires a later allocation decision. Actual native payouts
+The remainder funds quality. *B* requires a separate allocation decision. Actual native payouts
 depend on consensus and the qualified mechanism mapping; this formula specifies
 the intended allocation, not a new enforceable token debt for each API call.
 Do not assume a third native mechanism is available. Qualify either the
@@ -3159,8 +2994,7 @@ attempt-ledger commitment, encrypted result digest/size, deadline, and signer
 version. The linked payment record binds the quote and `M_price` version, original
 currency/amount, conversion history, and refund state. A separate burn record
 binds finalized transactions, actual destroyed alpha, and unique job allocations.
-The epoch record then binds eligible work, its credit policy, `f`, any `c`
-allocation, the native mechanism mapping, and intended reward weights.
+The epoch record binds eligible work, its credit policy, `f`, the native mapping and intended reward weights.
 Completion, burning, and native reward payment are distinct.
 The certified R2 package additionally commits every inference receipt under the
 [rolling retention rule](#certified-r2-inference-receipts). Detailed receipts
@@ -3265,7 +3099,7 @@ even though customers can purchase ordinary revision without author references.
 The main intended author-targeted product uses a private writer profile of
 the target voice the customer chooses (*A* encoder plus stylometric features
 under the versioned pooling contract). *A* supplies continuous author-fit
-feedback as *B* proposes, reparses, and ranks successive revisions toward that
+feedback as *B* proposes and ranks successive revisions toward that
 voice. No profile tested so far is a validated author-fit signal: every one
 ranked rewrites toward a target near chance, and record kind moved scores more
 than the target voice.
@@ -3455,10 +3289,7 @@ research context, with its dated populations and limitations:
 | Testnet weight commitments, October 30, 2026 | On subnet 601 the native validator made real CRv4 commitments in epochs 7–11 and 14 under a coordinator-signed fixture package (testnet-only reward rule), each re-commitment under its own per-tempo identity; on-chain weights equalled the row after every reveal. Crash, kill-after-ack, 429, endpoint-failover and era-expiry drills all recovered from the journal without a duplicate commitment. The journal ended with 7 operations, none unresolved: 6 committed, holding 7 signed attempts (6 finalized; the withheld epoch-12 attempt expired unexecuted and the same operation was re-signed in epoch 14), and a pending epoch-15 re-commitment not yet signed. An independent verification passed. |
 | `reward-v1` testnet rehearsal, October 31 to November 1, 2026 | [Runbook](../subnet/coordinator/TESTNET.md#reward-v1-rehearsal-2026-10-31-to-2026-11-01): K = 4, n = 1,000 at 20/55/25, `sigma` 0.035 (`delta` 0.07), probe v1 (1,024 documents), reuse limits `max_uses` 4 and `min_gap` 7, provisional gates, exposed pools only. Reference: `R_0` with its calibration flattened halfway to 0.5 (rank-preserving), so `R_0` could beat it; entrants were copies and variants of `R_0`. A reference-only cohort gave no target (launch burn row stayed); a seven-entrant cohort gave `Margin` with `R_0` the only head above the cutoff, blocked by a canary drill flagged twice (no promotion, whole row to its cluster); two later cohorts gave no target and carried it. Exact copies were never executed; recalibrated copies and a soup within `d` failed on the batch or probe; a noisy variant clearing the batch failed on the probe. An offline verifier and the native validator verified the packages (14,344 receipts for the seven-entrant cohort) and reproduced every reported row digest. The coordinator committed the launch row at eight epochs and the target from activation; the native validator committed the target from activation and under a carrying package; every reveal matched. Limits: no live two-UID row (max-upscaled form, promotion, fallback and canary re-audits tested only); no M2-style fault drills under `reward-v1`. |
 | Earlier shared A and bounded final-block adaptation, October 26, 2026 | The [636-query frozen Test](a-encoder-adaptation.md) improved balanced Brier over the matched frozen encoder, with tradeoffs against the then-previous A; Pangram led on that Test. These results predate the baseline release candidate. |
-| CFG inputs for *A* | CFG-only failed its first real-data test ([viability](cfg-vector-viability.md)) and text+CFG fusion gave a small, uncertain gain ([fusion](a-v6-cfg-fusion.md)); the launch input contract is raw text; the grammar continues as a later *B* input. |
-| Writer profiles, October 31, 2026 | [Frozen comparison](cfg-vs-encoder-results.md) on 630 evaluation and 474 training writers neither system had seen, unlearned cosine profiles, five references: verification AUC CFG 0.743, R0 encoder 0.778, stylometry (203 function words, 2,000 character 3-grams) 0.828, encoder + stylometry 0.846; CFG − encoder −0.034 [−0.047, −0.022]; adding CFG to encoder + stylometry +0.0015 [+0.0004, +0.0025]. The best profile still passes 42% of impostors at 90% of genuine trials, and every profile is near chance on author fit (mean AUC 0.53–0.55). A learned matcher is untested. |
-| Earlier author retrieval and transfer | These used word/spaCy features, with topic and editorial confounds. They do not validate the native CFG representation or the shared *A* model. |
-| Native grammar coverage and retained selections (a later *B* input) | These establish parsing/cache behavior, not semantic correctness or detector quality. The current [80-document preparation](cfg-vector-viability.md#prepared-checkpoint) yielded 70 structural exports, with no fitted model. |
+| Writer profiles, October 31, 2026 | With five references on withheld writers, R0 encoder plus stylometry reached verification AUC 0.846. The strongest profile accepted 42% of impostors at 90% genuine acceptance. Target-voice ranking remained near chance. |
 | B proposers and protocol utilities | These remain research components and checks, not a demonstrated joint editing result, deployed registry, or settled customer service. |
 
 Keep the paper's [related-work comparison](../whitepaper/sections/related-work.tex)
@@ -3523,9 +3354,7 @@ The *A* launch prototype needs these checks:
 5. Run a coordinator-scored benchmark. The coordinator decides whether measured
    quality supports opening a bounded paid *A* pilot. Expand
    document sizes and capacity only after measured latency, quality, privacy,
-   and operating funds support the next workload class. *C* is deferred with the
-   later *B* grammar work and needs its acceptance and one-time credit rules
-   before separate activation.
+   and operating funds support the next workload class.
 
 Before live weights, rehearse the complete reserved evaluation workload against
 the chosen cadence. Verify the owner's enabled commit/reveal setting and parallel
@@ -3693,23 +3522,22 @@ Deferred requirements apply before their respective features activate.
 
 | Current paper section | Coverage |
 | --- | --- |
-| [Purpose](../whitepaper/sections/01-purpose.tex) | A-only launch, coordinator-controlled sales, document-level AI share/confidence, AI spans with the span gate against SlopNinja's first span package, and attribution; the 150–450-word range of the evidence so far; B, C, and explanations activate later; the grammar's role in later B editing and why A uses no CFG features; testnet revenue from the detection page into the public pot. |
+| [Purpose](../whitepaper/sections/01-purpose.tex) | A-only launch, coordinator-controlled sales, document-level AI share/confidence, AI spans with the span gate against SlopNinja's first span package, and attribution; the 150–450-word range of the evidence so far; B and explanations activate later; testnet revenue from the detection page into the public pot. |
 | [Related work](../whitepaper/sections/related-work.tex) | Research and service comparisons with limits on novelty and performance claims. |
 | [Participants](../whitepaper/sections/02-participants.tex) | Rust miners and other validators using rtao; the lead validator is the serverless Workers coordinator. Free rtao-rpc access and its live block webhooks support its chain work. Other validators commit the coordinator's signed row; the coordinator's finalized certificate is later consistency evidence. |
-| [Models](../whitepaper/sections/03-models.tex) | Shared-encoder text A artifact, licences and reference-package publication, AI spans under the 24-word floor and the span gate (margins against the first span package, report mode, artifact spec v5), the first span package with the S2c head as the span-serving package and the span gate's anchor, conditional attribution, encoder-plus-stylometry writer profiles awaiting a learned matcher, the raw-text input contract with the dated CFG evidence, execution contracts, the three allow-listed graph classes and their parameter bounds, the object format, galleries, private submission, and clustering. |
+| [Models](../whitepaper/sections/03-models.tex) | Shared-encoder text A artifact, licences and reference-package publication, AI spans under the 24-word floor and the span gate (margins against the first span package, report mode, artifact spec v5), the first span package with the S2c head as the span-serving package and the span gate's anchor, conditional attribution, encoder-plus-stylometry writer profiles awaiting a learned matcher, the raw-text input contract, execution contracts, the three allow-listed graph classes and their parameter bounds, the object format, galleries, private submission, and clustering. |
 | [Training data](../whitepaper/sections/04-training-data.tex) | Production and authorship records, controlled-rewrite share labels, permissions, source-family splits, retired-only reuse, and funded canary anchors. |
-| [Rewards](../whitepaper/sections/07-rewards.tex) | The cohort batch, reuse rule and rewrite ledger, the Common Crawl stock (domain rules, share caps, cohort generation profile, era gates), the testnet stock, its no-fresh-stock rule and the testnet-only rule that lifts the reuse limits for exposed pools, lookup exposure and the canary, involvement Brier utility, the reference model, reference decisions, the testnet promotion and the mainnet opening reference, `reward-v2` bands on quantized scores (`quant-v1`, the bit budget) and the max-upscaled committed row, pre-finalized scores and `live-v1` segment readings, the public-copy gate and fingerprint probe, clusters and their placement by the earliest-admitted member under `reward-v2`'s successor, retained-head promotion and fallback cutoff, failure rules, burns, the open mainnet emission split, and optional C/paid-use allocations. |
+| [Rewards](../whitepaper/sections/07-rewards.tex) | The cohort batch, reuse rule and rewrite ledger, the Common Crawl stock (domain rules, share caps, cohort generation profile, era gates), the testnet stock, its no-fresh-stock rule and the testnet-only rule that lifts the reuse limits for exposed pools, lookup exposure and the canary, involvement Brier utility, the reference model, reference decisions, the testnet promotion and the mainnet opening reference, `reward-v2` bands on quantized scores (`quant-v1`, the bit budget) and the max-upscaled committed row, pre-finalized scores and `live-v1` segment readings, the public-copy gate and fingerprint probe, clusters and their placement by the earliest-admitted member under `reward-v2`'s successor, retained-head promotion and fallback cutoff, failure rules, burns, the open mainnet emission split, and possible paid-use allocations. |
 | [Cohorts](../whitepaper/sections/07b-cohorts.tex) | Daily 20-tempo cohorts, lagged payout with per-tempo re-commits, native abstention from all-burn rows, the launch and reward-intent authorizations, which never expire, durable active-target records, fan-out evaluation lanes, durable recovery, the operator decisions and the offline operator-decision key, receipt retention, the runtime-version rule, automatic updates/migrations, and parallel validator commit/reveal with no coordinator finality or adoption barrier. |
 | [Confidentiality](../whitepaper/sections/05-confidentiality.tex) | Central A execution and proposed miner-owned Cloudflare B accounts; provider/operator trust, content isolation, private weights, and remaining logging tests. |
 | [Paid inference](../whitepaper/sections/06-paid-inference.tex) | Revenue before mainnet (the free detection page with its evidence bands from 24 words, 1,000-word cut, a page and a link that never expires for every check, indexable public result pages, content-addressed unlisted links, accounts required for checks, automatic account saving, removal cases and advertising rules, paid checks of longer documents, the paid detection API and the products' own price structure, and the public pot's custody, ledger, registration payment, burns and distribution to testnet miners), operator quotes, bounded asynchronous jobs, card/TAO/alpha burns for paid jobs, private delivery, operator receipts, payer assignments, and refunds. |
 | [Tokenomics](../whitepaper/sections/06a-tokenomics.tex) | Cost and price scenarios, burn hypothesis, emission allocation, liquidity, self-purchase incentives, and sensitivity graphs. |
-| [Later transformation](../whitepaper/sections/07a-adjudication.tex) | The CFG as B's edit representation, author fit, preservation/readability/tone, nonregression, exact-byte evidence, and service obligations; B authority and settlement remain undecided. |
-| [Grammar contributions](../whitepaper/sections/07c-grammar.tex) | Later one-time credit for accepted reusable contributions to the grammar used by later B, with correctness and overlap rules to qualify. |
+| [Later transformation](../whitepaper/sections/07a-adjudication.tex) | Target voice, preservation/readability/tone, nonregression, exact-byte evidence, and service obligations; B authority and settlement remain undecided. |
 | [External comparisons](../whitepaper/sections/08-pangram-audits.tex) | Independent labels, continuing Pangram comparison, anchor replacement, exact report identity, funded observations, and scoped disclosure. |
 | [Trust](../whitepaper/sections/09-trust.tex) | Coordinator honesty, hidden-label curation, model isolation, provider trust, native-consensus limits, and validator refusal. |
 | [Existing evidence](../whitepaper/sections/10-evidence.tex) | The baseline release candidate and its span head, the adopted S2c head, the first span package under the 24-word floor, the sealed Test against Pangram, the candidate comparison on testnet-form text, the detection page's short and long texts, Container serving, cohort sizing, the cohort mix and context bleed, copy-policy measurements, the public stock, the Common Crawl pilot and stock qualification, the writer-profile comparison, testnet weight commitments, the `reward-v1` testnet rehearsal, the testnet record restart and open cohorts, and implementation status at the rtao `fa83052d` pin, including what is built but not yet deployed, with their populations and limitations kept separate from launch qualification. |
-| [Launch criteria](../whitepaper/sections/11-launch.tex) | A quality, including the span gate's margins measured on closed testnet cohorts and artifact spec v5's client release; recovery and chain rehearsals; mainnet's `live-v1` budget and the timing channel to close before mainnet; funded commercial activation, including the detection API's processor and a testnet rehearsal of the pot; and separate later B/C qualification. |
-| [Appendix: earlier checkpoints](../whitepaper/sections/12-earlier-checkpoints.tex) | Dated research checkpoints that precede `R_0` and gate nothing at launch: the origin detector baseline, grammar and CFG-vector results, V6 and its adaptation, and earlier author experiments. |
+| [Launch criteria](../whitepaper/sections/11-launch.tex) | A quality, including the span gate's margins measured on closed testnet cohorts and artifact spec v5's client release; recovery and chain rehearsals; mainnet's `live-v1` budget and the timing channel to close before mainnet; funded commercial activation, including the detection API's processor and a testnet rehearsal of the pot; and the separate qualification of B. |
+| [Appendix: earlier checkpoints](../whitepaper/sections/12-earlier-checkpoints.tex) | Dated research checkpoints that precede `R_0` and gate nothing at launch: the origin detector baseline, V6 and its adaptation. |
 
 The launch sequence, commercial activation authority, the raw-text *A* input
 contract, `reward-v2` with `quant-v1`, the copy policy, validators committing
@@ -3729,7 +3557,7 @@ drawing fresh stock, with the testnet-only lift of their reuse limits,
 pre-finalized scores and testnet `live-v1` readings, cluster placement by the
 earliest-admitted member for `reward-v2`'s successor, the operator decisions,
 and the detection page with the public pot's custody, registration payment,
-burns and distribution to testnet miners. Whitepaper draft 0.66 incorporates the proposal with the following choices marked open; each must be
+burns and distribution to testnet miners. Whitepaper draft 0.67 incorporates the proposal with the following choices marked open; each must be
 settled before the corresponding feature goes live:
 
 1. *A*'s supported numerical architectures, identity policy, profile pooling,
@@ -3767,10 +3595,7 @@ settled before the corresponding feature goes live:
    timing channel that slow arithmetic on chosen inputs could open in the
    published challenge counts. Calibrate numbers on development evidence rather than
    final-test results.
-3. *C*'s later activation with *B*'s grammar use, and its contribution and
-   correctness contract, overlap attribution, award size, settlement/weight-expiry
-   rule, and `c`.
-   Launch has `c = 0`; one-time credit is fixed. Optional A paid-use credit still
+3. Optional A paid-use credit still
    needs `f`, model attribution, ensemble treatment, a reward/burn cap, and
    unused-pool handling. The mainnet owner/validator/miner emission split is not
    selected; it is the subnet's emission weight vector, which the owner may
@@ -3797,7 +3622,5 @@ settled before the corresponding feature goes live:
    and each purchase, burn and claim checked against finalized chain state.
 5. Before later *B*: model/base qualification, content-privacy controls, panel
    ranking, report selection, benchmark/service/incident authority, native
-   mechanism remapping, measured workload/review capacity, and the qualified
-   grammar representation for *B*'s edit units and writer-style guidance, its
-   parse/resolution cost on the workload, and the grammar version policy. These choices
+   mechanism mapping and measured workload and review capacity. These choices
    must be settled together before bringing B's reward and service duties live.

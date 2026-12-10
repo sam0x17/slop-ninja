@@ -1,6 +1,6 @@
 # Style utility and semantic review
 
-[Whitepaper draft 0.66](../whitepaper/slop_ninja.pdf) proposes these candidate formulas for the
+[Whitepaper draft 0.67](../whitepaper/slop_ninja.pdf) proposes these candidate formulas for the
 [later B mechanism](../whitepaper/sections/07a-adjudication.tex). They are a
 research contract; *B* is deferred, and its scoring authority, review process,
 and activation remain open. Launch *A* scoring follows the separate
@@ -31,10 +31,7 @@ starting proposal; the contract fixes feature scaling, per-work weights,
 missing-channel handling, and the encoder, feature, and pooling versions. The
 learned author-fit scorer consumes that profile instead of raw references;
 editing still needs the source prose, and preprocessing still reads the samples.
-Grammar-level writer-style features from the native CFG are a candidate further
-*B* input that needs its own qualification: CFG writer vectors scored below the
-encoder on verification and, like every profile tested, near chance on author
-fit ([writer-profile comparison](cfg-vs-encoder-results.md)). Freeze the profile
+Freeze the profile
 and its reference bindings for the comparison. Keep the samples and profile
 private under the job or customer scope, with no disclosure to serving miners.
 
@@ -142,7 +139,4 @@ share/confidence and documented production history as separate measurements.
 
 Review the assembled document. Sentence or chapter success cannot certify a
 whole manuscript's claims, terminology, or voice. Qualify every supported
-length class separately. The [author-projection](author-projection.md),
-[transfer](global-voices-transfer.md), and
-[edit-utility](edit-utility-matrix.md) studies supply bounded research evidence.
-They do not establish a trained production evaluator or a live reward engine.
+length class separately.

@@ -26,9 +26,7 @@ metrics. Lower loss is better.
 
 The combined 512-unit head improved Development loss over the similarly sized
 word-only 1,024-unit head. The combined 128-unit head also improved on the word
-256-unit parameter control. Grammar features therefore merit further testing
-alongside word features under this recipe. The grammar-only candidates were
-weaker. These are Development comparisons used for selection, with no
+256-unit parameter control. The single-input controls were weaker. These are Development comparisons used for selection, with no
 multi-seed ordering or external generalization claim.
 
 Every candidate fit Train closely by epoch 30. Most nonlinear heads reached
@@ -91,7 +89,6 @@ quality concerns, and none has a Pangram observation. The arithmetic checks
 establish neither external gradient transfer nor meaning preservation.
 
 Further work should retain the text encoder and address training diversity and
-robustness. Grammar features remain candidates for a controlled fusion
-experiment. Simply increasing these feature heads' capacity did not resolve
+robustness. Increasing the capacity of the tested feature heads did not resolve
 their generalization failure. The frozen snapshots remain available on the
 Studio; this comparison made no paid calls and promoted no reference model.

@@ -27,7 +27,7 @@ disabled. Input files have a 64 MiB limit and documents are processed sequential
 
 The wrapper returns the FP32 tensor immediately before the original V6 classifier:
 attention-mask mean pooling → prediction-head dense → erf-GELU → head LayerNorm.
-It passes those **raw 768 values plus 1,820 explicit CFG zeros** to the existing
+It passes those **raw 768 values plus 1,820 zeros** to the existing
 `grammar_a_baseline::warm_shared::WarmSharedModel`. Frozen Train normalization
 applies only inside the residual branch; the raw residual bypass is preserved.
 All A heads use the same shared representation. The qualified V6 computation,

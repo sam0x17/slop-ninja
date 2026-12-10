@@ -2486,8 +2486,7 @@ fn weights(o: &Observed, head: Option<u64>, head_epoch: Option<u64>) -> Option<W
     })
 }
 
-/// `index.json`: A live on chain mechanism `chain.mechanism`, B and C
-/// planned.
+/// `index.json`: A live on chain mechanism `chain.mechanism`, and B planned.
 pub fn index_doc(s: &Settings<'_>, now_ms: u64) -> IndexDoc {
     let planned = |key: &str, name: &str| MechanismEntry {
         key: key.into(),
@@ -2511,7 +2510,6 @@ pub fn index_doc(s: &Settings<'_>, now_ms: u64) -> IndexDoc {
                 stage_set: Some("cohort/v1".into()),
             },
             planned("b", "Rewriting"),
-            planned("c", "Shared grammar"),
         ],
     }
 }

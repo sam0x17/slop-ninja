@@ -3,8 +3,7 @@
 Published dataset payloads use lossless zstd from their first appearance in the
 published branches and release tags. There are 31 payloads: corpus JSONL plus
 per-document rights and evidence indexes. Licenses, split manifests, ordinary
-reports, and their original checksums remain readable. Large public CFG parse
-caches already use zstd and were unchanged. Private training data, tensor caches,
+reports and their original checksums remain readable. Private training data, tensor caches,
 model checkpoints, and recovered releases were outside the migration.
 
 The payloads occupy 9,426,109 compressed bytes instead of 144,690,596 decoded

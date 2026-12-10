@@ -21,13 +21,6 @@
    "state": "planned",
    "chain_mechanism": null,
    "stage_set": null
-  },
-  {
-   "key": "c",
-   "name": "Shared grammar",
-   "state": "planned",
-   "chain_mechanism": null,
-   "stage_set": null
   }
  ]
 }

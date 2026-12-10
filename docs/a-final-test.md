@@ -169,10 +169,9 @@ Dataset manifest SHA-256:
 Dataset records SHA-256:
 `f46ebfc4c751ce13d67ee5ba3c0e223ace7eb5ecfbbe85b57ba635d6fb6d3ce3`.
 
-Detailed evidence lives under the existing ignored A task root's
-`train-scale/large-batch-v1/final-evaluation-v1/`. It retains acquisition and
-overlap receipts, generation attempts, exact span labels, frozen projections,
-all models' predictions, reference galleries, resource logs and checksums.
+The private study archive retains acquisition and overlap receipts, generation
+attempts, exact span labels, predictions, reference galleries, resource logs and
+checksums.
 Its `ARTIFACTS.json` pins the representative checkpoint, numeric weights,
 preprocessing contract, native inference binary and reference predictions.
 All 414 new Pangram calls have permanent request/intent/submission/raw-response
@@ -187,13 +186,12 @@ predict_final_test NUMERIC FIT SELECTION NEW_PREDICTIONS
 evaluate_supervised --frozen-test NUMERIC FIT RECEIPT SELECTION NEW_REPORT GALLERY
 compare_supervised_pangram --frozen-test NUMERIC FIT RECEIPT PANGRAM_FIXTURES SELECTION NEW_REPORT
 evaluate_frozen_v6 --frozen-test NUMERIC TEST_EMBEDDINGS FROZEN_EMBEDDING_MANIFEST SELECTION NEW_REPORT
-summarize_final_test PLAN.json NEW_PUBLIC_JSON
 ```
 
 The recorded `evaluation-jobs-v1/run.sh` and `summary-jobs-v1/run.sh` pin the
 actual inputs and retained executables. Use new output paths for a replay.
 No replay requires generation, training, or additional paid API calls.
-Campaign checkpoints and caches remain preserved and paused.
+The published evidence excerpt records the original report hash and the location of each retained metric in that report.
 
 The reference/projection routes passed 241 focused offline tests, and the final
 aggregate helper passed 46 tests. All 48 frozen predictions and metric reports

@@ -16,7 +16,7 @@ snapshots. Public identity-index meanings are retained without private profile
 vectors or weights. These are the original fitting inputs, not a new training
 population; source licenses and historical/exposure caveats remain in each row.
 
-Use private storage for fitted models and restricted evidence. The [Rust artifact store](../tools/artifact-store/README.md) snapshots SQLite databases, transfers content-addressed bundles and checks restored bytes against their manifests. Keep a local copy until an independent remote restore succeeds.
+Use private storage for fitted models and restricted evidence. The [Rust artifact store](../tools/artifact-store/README.md) packages immutable files and directory trees, transfers content-addressed bundles and checks restored bytes against their manifests. Keep a local copy until an independent remote restore succeeds.
 
 Published dataset payloads are stored as lossless zstd throughout published Git
 history. Their original decoded paths and checksums remain the compatibility

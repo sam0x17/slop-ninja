@@ -7,7 +7,7 @@ mod common;
 #[allow(dead_code, unused_imports)]
 #[path = "freeze_last_block_test.rs"]
 mod seal;
-use aggregate::fusion::{balance_origins, number, read, sha, text};
+use aggregate::families::{balance_origins, number, read, sha, text};
 use anyhow::{Context, Result, ensure};
 use common::{aggregate, evaluation, pangram};
 use serde_json::{Value, json};
@@ -111,7 +111,7 @@ fn paired(data: &[Value], predictions: &[Pred], mapped: &Scores) -> Result<Value
     }
     let summarize = |values: &[Vec<(String, f64)>]| -> Result<Value> {
         if values.len() == 1 {
-            Ok(aggregate::fusion::family_summary(&values[0]))
+            Ok(aggregate::families::family_summary(&values[0]))
         } else {
             aggregate::fixed_seed_summary(values)
         }

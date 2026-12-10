@@ -2,7 +2,6 @@
 mod remote;
 
 use anyhow::{Context, Result, bail, ensure};
-use rusqlite::{Connection, OpenFlags};
 use serde::{Deserialize, Serialize};
 use sha2::{Digest, Sha256};
 use std::{
@@ -193,16 +192,7 @@ fn validate(m: &Manifest) -> Result<()> {
     Ok(())
 }
 
-struct Input {
-    source: PathBuf,
-    expected: Option<String>,
-}
-fn add(
-    inputs: &mut BTreeMap<String, Input>,
-    name: String,
-    path: PathBuf,
-    expected: Option<String>,
-) -> Result<()> {
+fn add(inputs: &mut BTreeMap<String, PathBuf>, name: String, path: PathBuf) -> Result<()> {
     relative(&name)?;
     no_symlinks(&path)?;
     ensure!(
@@ -210,27 +200,15 @@ fn add(
         "regular file required: {}",
         path.display()
     );
-    if let Some(x) = &expected {
-        safe_hash(x)?;
-    }
-    if let Some(old) = inputs.get(&name) {
-        ensure!(
-            old.source == path && old.expected == expected,
-            "conflicting source path"
-        );
+    if let Some(previous) = inputs.get(&name) {
+        ensure!(previous == &path, "conflicting source path");
     } else {
-        inputs.insert(
-            name,
-            Input {
-                source: path,
-                expected,
-            },
-        );
+        inputs.insert(name, path);
     }
     Ok(())
 }
 fn tree(
-    inputs: &mut BTreeMap<String, Input>,
+    inputs: &mut BTreeMap<String, PathBuf>,
     prefix: &str,
     path: &Path,
     rel: &str,
@@ -259,7 +237,7 @@ fn tree(
         if ty.is_dir() {
             tree(inputs, &name, &e.path(), &r, exclude, hits)?;
         } else {
-            add(inputs, name, e.path(), None)?;
+            add(inputs, name, e.path())?;
         }
     }
     Ok(())
@@ -269,11 +247,6 @@ fn check_roots(roots: &[Source]) -> Result<()> {
     for s in roots {
         relative(&s.name)?;
         ensure!(names.insert(s.name.as_str()), "duplicate root name");
-        // The CFG staging copy is named after its root.
-        ensure!(
-            s.kind != "cfg_archive" || !s.name.contains('/'),
-            "nested root names are allowed only for tree and file roots"
-        );
         ensure!(
             s.exclude.is_empty() || s.kind == "tree",
             "exclude is allowed only for tree roots"
@@ -293,87 +266,6 @@ fn check_roots(roots: &[Source]) -> Result<()> {
             );
         }
     }
-    Ok(())
-}
-fn cfg_inputs(inputs: &mut BTreeMap<String, Input>, root: &Source, staging: &Path) -> Result<()> {
-    let format: serde_json::Value =
-        serde_json::from_slice(&fs::read(root.path.join("format.json"))?)?;
-    ensure!(
-        format["schema"] == "slop_ninja_cfg_parse_archive_v1",
-        "unsupported CFG archive schema"
-    );
-    let src_db = root.path.join("index.sqlite");
-    no_symlinks(&src_db)?;
-    let db = Connection::open_with_flags(&src_db, OpenFlags::SQLITE_OPEN_READ_ONLY)?;
-    db.busy_timeout(Duration::from_secs(10))?;
-    let copy = staging.join(format!("{}.sqlite", root.name));
-    let mut snapshot = Connection::open(&copy)?;
-    {
-        let backup = rusqlite::backup::Backup::new(&db, &mut snapshot)?;
-        backup.run_to_completion(256, Duration::from_millis(10), None)?;
-    }
-    ensure!(
-        snapshot.query_row("PRAGMA integrity_check", [], |r| r.get::<_, String>(0))? == "ok",
-        "SQLite snapshot integrity failure"
-    );
-    // A standalone database, never a bare copy of a live WAL-mode source.
-    snapshot.execute_batch("PRAGMA journal_mode=DELETE;")?;
-    let rows = snapshot.prepare("SELECT windows_sha256,compressed_sha256,record_sha256 FROM parses ORDER BY text_sha256")?
-        .query_map([], |r| Ok((r.get::<_,String>(0)?,r.get::<_,String>(1)?,r.get::<_,String>(2)?)))?
-        .collect::<rusqlite::Result<Vec<_>>>()?;
-    let n = rows.len();
-    for (window, compressed, record) in rows {
-        safe_hash(&window)?;
-        safe_hash(&record)?;
-        let p = format!("parses/{window}.cfg.zst");
-        add(
-            inputs,
-            format!("{}/{p}", root.name),
-            root.path.join(p),
-            Some(compressed),
-        )?;
-        let p = format!("records/{record}.json.zst");
-        let source = root.path.join(&p);
-        no_symlinks(&source)?;
-        let decoder = zstd::stream::read::Decoder::new(File::open(&source)?)?;
-        let mut raw_hash = Sha256::new();
-        let n = std::io::copy(&mut decoder.take(CHUNK as u64 + 1), &mut raw_hash)?;
-        ensure!(
-            n <= CHUNK as u64 && format!("{:x}", raw_hash.finalize()) == record,
-            "CFG record hash/size mismatch"
-        );
-        add(
-            inputs,
-            format!("{}/{p}", root.name),
-            root.path.join(p),
-            None,
-        )?;
-    }
-    let rows = snapshot
-        .prepare("SELECT DISTINCT raw_sha256,compressed_sha256 FROM files ORDER BY raw_sha256")?
-        .query_map([], |r| Ok((r.get::<_, String>(0)?, r.get::<_, String>(1)?)))?
-        .collect::<rusqlite::Result<Vec<_>>>()?;
-    for (raw, compressed) in rows {
-        safe_hash(&raw)?;
-        let p = format!("files/{raw}.zst");
-        add(
-            inputs,
-            format!("{}/{p}", root.name),
-            root.path.join(p),
-            Some(compressed),
-        )?;
-    }
-    drop(snapshot);
-    add(inputs, format!("{}/index.sqlite", root.name), copy, None)?;
-    for p in ["format.json", "profile.json"] {
-        add(
-            inputs,
-            format!("{}/{p}", root.name),
-            root.path.join(p),
-            None,
-        )?;
-    }
-    eprintln!("consistent CFG snapshot: {n} document bindings");
     Ok(())
 }
 fn flush_blob(out: &Path, buf: &mut Vec<u8>, blobs: &mut Vec<Blob>) -> Result<()> {
@@ -425,7 +317,6 @@ fn prepare(spec: &Path, out: &Path) -> Result<()> {
     }
     private_dir(out)?;
     private_dir(&out.join("blobs"))?;
-    let staging = tempfile::tempdir_in(out)?;
     let mut inputs = BTreeMap::new();
     for root in &spec.roots {
         match root.kind.as_str() {
@@ -437,8 +328,7 @@ fn prepare(spec: &Path, out: &Path) -> Result<()> {
                     bail!("exclude path not found under {}: {x}", root.name);
                 }
             }
-            "file" => add(&mut inputs, root.name.clone(), root.path.clone(), None)?,
-            "cfg_archive" => cfg_inputs(&mut inputs, root, staging.path())?,
+            "file" => add(&mut inputs, root.name.clone(), root.path.clone())?,
             _ => bail!("unsupported source kind"),
         }
     }
@@ -452,9 +342,9 @@ fn prepare(spec: &Path, out: &Path) -> Result<()> {
     };
     let mut buf = Vec::with_capacity(CHUNK);
     let mut block = vec![0u8; 1024 * 1024];
-    for (name, input) in inputs {
-        let before = fs::metadata(&input.source)?;
-        let mut f = File::open(&input.source)?;
+    for (name, source) in inputs {
+        let before = fs::metadata(&source)?;
+        let mut f = File::open(&source)?;
         let mut h = Sha256::new();
         let mut bytes = 0u64;
         loop {
@@ -469,7 +359,7 @@ fn prepare(spec: &Path, out: &Path) -> Result<()> {
                 flush_blob(out, &mut buf, &mut m.blobs)?;
             }
         }
-        let after = fs::metadata(&input.source)?;
+        let after = fs::metadata(&source)?;
         ensure!(
             bytes == before.len()
                 && before.len() == after.len()
@@ -477,9 +367,6 @@ fn prepare(spec: &Path, out: &Path) -> Result<()> {
             "source changed during snapshot: {name}"
         );
         let sha256 = format!("{:x}", h.finalize());
-        if let Some(expected) = input.expected {
-            ensure!(sha256 == expected, "source checksum mismatch: {name}");
-        }
         #[cfg(unix)]
         let executable = {
             use std::os::unix::fs::PermissionsExt;
@@ -669,74 +556,13 @@ mod tests {
         assert!(restore(&snap, &t.path().join("bad")).is_err());
         Ok(())
     }
-    #[test]
-    fn live_wal_snapshot_follows_committed_index() -> Result<()> {
-        let t = tempfile::tempdir()?;
-        let src = t.path().join("archive");
-        fs::create_dir(&src)?;
-        fs::create_dir(src.join("parses"))?;
-        fs::create_dir(src.join("records"))?;
-        let mut db = Connection::open(src.join("index.sqlite"))?;
-        db.execute_batch("PRAGMA journal_mode=WAL; CREATE TABLE parses(text_sha256 TEXT,windows_sha256 TEXT,compressed_sha256 TEXT,record_sha256 TEXT); CREATE TABLE files(raw_sha256 TEXT, compressed_sha256 TEXT);")?;
-        let window = digest(b"window");
-        let record = digest(b"record");
-        let compressed = digest(b"compressed");
-        fs::write(src.join(format!("parses/{window}.cfg.zst")), b"compressed")?;
-        fs::write(
-            src.join(format!("records/{record}.json.zst")),
-            zstd::stream::encode_all(&b"record"[..], 3)?,
-        )?;
-        fs::write(
-            src.join("format.json"),
-            br#"{"schema":"slop_ninja_cfg_parse_archive_v1"}"#,
-        )?;
-        fs::write(src.join("profile.json"), b"{}")?;
-        db.execute(
-            "INSERT INTO parses VALUES ('text',?1,?2,?3)",
-            rusqlite::params![window, compressed, record],
-        )?;
-        let tx = db.transaction()?;
-        tx.execute(
-            "INSERT INTO parses VALUES ('uncommitted','bad','bad','bad')",
-            [],
-        )?;
-        let staging = t.path().join("staging");
-        fs::create_dir(&staging)?;
-        let mut inputs = BTreeMap::new();
-        cfg_inputs(
-            &mut inputs,
-            &Source {
-                name: "cfg".into(),
-                path: src,
-                kind: "cfg_archive".into(),
-                exclude: vec![],
-            },
-            &staging,
-        )?;
-        assert_eq!(inputs.len(), 5);
-        let copied = Connection::open(staging.join("cfg.sqlite"))?;
-        assert_eq!(
-            copied.query_row("SELECT count(*) FROM parses", [], |r| r.get::<_, u64>(0))?,
-            1
-        );
-        tx.rollback()?;
-        Ok(())
-    }
     #[cfg(unix)]
     #[test]
     fn reject_symlink_sources() -> Result<()> {
         let t = tempfile::tempdir()?;
         fs::write(t.path().join("original"), b"synthetic")?;
         std::os::unix::fs::symlink(t.path().join("original"), t.path().join("link"))?;
-        assert!(
-            add(
-                &mut BTreeMap::new(),
-                "x".into(),
-                t.path().join("link"),
-                None
-            )
-            .is_err()
-        );
+        assert!(add(&mut BTreeMap::new(), "x".into(), t.path().join("link")).is_err());
         Ok(())
     }
     #[test]

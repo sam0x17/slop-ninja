@@ -1,5 +1,4 @@
-//! Portable V6 residual adapter and shared A heads. The upstream text encoder
-//! and native CFG extraction are separate, versioned dependencies.
+//! Portable V6 residual adapter and shared A heads for a frozen numeric input.
 use crate::shared::{
     Linear, RolePrediction, SharedInput, SharedModel, SharedPrediction, Tensor, sigmoid, softmax,
 };

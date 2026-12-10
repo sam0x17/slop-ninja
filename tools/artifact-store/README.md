@@ -21,7 +21,6 @@ Create an explicit source specification under ignored storage:
 ```json
 {
   "roots": [
-    {"name": "cfg", "kind": "cfg_archive", "path": "/private/task/cfg-archive-v1"},
     {"name": "encoder", "kind": "tree", "path": "/private/task/final-export"},
     {"name": "seal.json", "kind": "file", "path": "/private/task/seal.json"}
   ]
@@ -29,8 +28,7 @@ Create an explicit source specification under ignored storage:
 ```
 
 Root names are logical paths inside the snapshot, such as `data/splits-v5`. They may have several
-components, but no root may sit inside another root's path. A `cfg_archive` root keeps a
-single-component name. A `tree` root may list `exclude` paths relative to it, such as
+components. Each root needs a distinct logical path outside the other roots. A `tree` root may list `exclude` paths relative to it, such as
 `"exclude": ["test-v1", "train-mining/documents.jsonl"]`. Excluded entries and their subtrees are
 never opened. Every listed path must exist, so a typo stops `prepare` instead of silently
 widening the snapshot. Keep the spec: the manifest lists what was included, not what was excluded.
@@ -44,14 +42,9 @@ files are retained; empty directories, ownership, timestamps and extended
 attributes are not preserved. Executability is preserved, with private output
 permissions.
 
-`cfg_archive` uses SQLite's online backup API to capture a consistent committed
-index while its writer remains live. It copies only the immutable parse, record
-and file objects referenced by that index, plus the frozen profile and format.
-It checks known compressed-object hashes. Uncommitted updates, unreferenced
-objects, old sync receipts and writer locks are excluded. Restored `index.sqlite`
-is standalone; a live database's WAL is never discarded by copying only its main
-file. The index snapshot and manifest define this backup's coverage. Snapshot
-again after backfill completes to retain the added documents.
+Existing v1 snapshots can be verified and restored from their manifests and
+chunks, including snapshots prepared by earlier tool versions. Restore does
+not require the original source specification.
 
 ```sh
 slop_ninja_artifact_store prepare SPEC.json NEW_SNAPSHOT
@@ -149,6 +142,5 @@ this one host as well. No command deletes local or remote objects.
 Use one upload process per snapshot. Run heavy preparation, verification and
 restore under the repository's CPU/RAM/no-swap limits. The offline tests cover
 chunk-boundary reconstruction, corruption, interrupted PUT reconciliation,
-privacy checks, traversal/symlinks and a SQLite snapshot with an uncommitted
-concurrent write. They make no network or detector calls. A live R2 restore is
+privacy checks, path traversal and symlink rejection. They make no network or detector calls. A live R2 restore is
 a separate qualification; passing these tests alone does not establish it.

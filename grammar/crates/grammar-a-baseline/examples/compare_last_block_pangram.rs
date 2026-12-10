@@ -2,7 +2,7 @@
 //! compare all fixed candidates on exact Dev/CAL queries. No network or Test.
 //! STAGE PREPARED FIXTURE_ROOT NEW_OUTPUT
 #[allow(dead_code, unused_imports)]
-#[path = "summarize_warm_start.rs"]
+#[path = "detector_report/mod.rs"]
 pub(crate) mod aggregate;
 #[allow(dead_code, unused_imports)]
 #[path = "evaluate_supervised.rs"]
@@ -10,7 +10,7 @@ pub(crate) mod evaluation;
 #[allow(dead_code, unused_imports)]
 #[path = "compare_supervised_pangram.rs"]
 pub(crate) mod pangram;
-use aggregate::fusion::{balance_origins, number, read, sha, text};
+use aggregate::families::{balance_origins, number, read, sha, text};
 use anyhow::{Context, Result, ensure};
 use serde_json::{Value, json};
 use sha2::{Digest, Sha256};
@@ -66,7 +66,7 @@ pub(crate) fn samples(data: &[Value], scores: &Scores) -> Result<Vec<(String, f6
 }
 fn balanced_summary(data: &[Value], v: &[(String, f64)]) -> Result<Value> {
     let cells = balance_origins(data, v)?;
-    let mut result = aggregate::fusion::family_summary(&cells);
+    let mut result = aggregate::families::family_summary(&cells);
     result.as_object_mut().unwrap().remove("documents");
     result["documents"] = json!(data.len());
     result["family_origin_cells"] = json!(cells.len());

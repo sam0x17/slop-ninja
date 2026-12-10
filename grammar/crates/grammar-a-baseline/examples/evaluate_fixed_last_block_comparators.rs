@@ -1,7 +1,7 @@
 //! Frozen V6/prior A on the exact new Dev/CAL population, without refitting.
 //! STAGE PREPARED_COMPARATORS V6_PREDICTIONS NEW_OUTPUT
 #[allow(dead_code, unused_imports)]
-#[path = "summarize_warm_start.rs"]
+#[path = "detector_report/mod.rs"]
 mod aggregate;
 #[allow(dead_code)]
 #[path = "freeze_last_block_test.rs"]
@@ -9,7 +9,7 @@ mod seal;
 #[allow(dead_code, unused_imports)]
 #[path = "evaluate_last_block.rs"]
 mod stage_eval;
-use aggregate::fusion::{balance_origins, difference, number, read, sha, text};
+use aggregate::families::{balance_origins, difference, number, read, sha, text};
 use anyhow::{Context, Result, ensure};
 use serde_json::{Value, json};
 use sha2::{Digest, Sha256};

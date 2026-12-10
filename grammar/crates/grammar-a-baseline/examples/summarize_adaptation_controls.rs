@@ -1,14 +1,14 @@
 //! Selected warm residual vs matched single-task adaptation; numeric inputs only.
 //! NUMERIC_TEXT JOINT_FITS_TEXT CONTROL_FITS CONTROL_GATE NEW_REPORT
 #[allow(dead_code)]
-#[path = "summarize_warm_start.rs"]
+#[path = "detector_report/mod.rs"]
 mod warm;
 
 use anyhow::{Context, Result, ensure};
 use serde_json::json;
 use sha2::{Digest, Sha256};
 use std::{collections::BTreeMap, fs, io::Write, path::Path};
-use warm::fusion::{balance_origins, difference, number, predictions, read, selected, sha};
+use warm::families::{balance_origins, difference, number, predictions, read, selected, sha};
 
 fn main() -> Result<()> {
     let args = std::env::args().skip(1).collect::<Vec<_>>();

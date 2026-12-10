@@ -4,7 +4,7 @@
 #[path = "evaluate_supervised.rs"]
 mod evaluation;
 #[allow(dead_code, unused_imports)]
-#[path = "summarize_warm_start.rs"]
+#[path = "detector_report/mod.rs"]
 mod warm;
 use anyhow::{Context, Result, ensure};
 use serde_json::{Value, json};
@@ -14,7 +14,7 @@ use std::{
     io::Write,
     path::Path,
 };
-use warm::fusion::{balance_origins, difference, number, read, sha, text};
+use warm::families::{balance_origins, difference, number, read, sha, text};
 const SEEDS: [u64; 3] = [17, 29, 41];
 const CONDITIONS: [&str; 2] = ["frozen_last_block", "adapt_last_block"];
 type Pred = BTreeMap<String, Value>;

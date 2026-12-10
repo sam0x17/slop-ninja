@@ -1210,27 +1210,18 @@ preventing off-chain copying of the row.
 
 The documented chain supports at most two native mechanisms with a shared UID
 space, and under Yuma Consensus the UID limit times the mechanism count may not
-exceed 256~\cite{mechanisms}. Launch uses one for \textit{A}. If \textit{C} later
-activates, a candidate mapping uses native mechanism 0 for \textit{A} quality
-and any paid-use credit, and mechanism 1 for grammar contributions, which
-halves the subnet's UID slots to 128. \textit{B} needs a revised mapping before
-activation; three logical workstreams do not create a third native slot.
-\textit{C} may activate before \textit{B}; \textit{B}'s revised mapping must
-then also place \textit{C}'s contribution credit.
+exceed 256~\cite{mechanisms}. Launch uses one for \textit{A}. The mapping for \textit{B} must be chosen before it activates. Operating two
+native mechanisms would reduce the subnet's UID limit to 128.
 
-Let \(c\) be the fraction of total miner emissions assigned to \textit{C} and
-\(f\) the total fraction assigned to paid \textit{A} use, with
-\(0\leq c<1\), \(f\geq0\), and \(c+f\leq1\). For separately normalized
-quality, usage, and new grammar-credit distributions \(Q_i,I_i,K_i\), the
-intended allocations before reward caps and the handling of zero-work usage
-pools are
-\begin{align}\label{eq:mechanism-allocation}
- W^A_i&=(1-c-f)Q_i+fI_i,\\
- W^C_i&=cK_i.
-\end{align}
-Here \(Q_i\) is the \texttt{reward-v2} credit. The native \textit{A} mechanism has
-share \(1-c\); its submitted distribution divides \(W^A_i\) by \(1-c\). Launch
-sets \(c=0\) and \(f=0\). A nonzero \(f\) requires the attribution and abuse
+Let \(f\) be the fraction of total miner emissions assigned to paid detection
+use, with \(0\leq f\leq1\). Write \(Q_i\) for an entrant's normalized
+\texttt{reward-v2} quality credit and \(I_i\) for its normalized paid-use
+credit. The intended allocation before reward caps and the handling of
+zero-work usage pools is
+\begin{equation}\label{eq:mechanism-allocation}
+ W^A_i=(1-f)Q_i+fI_i.
+\end{equation}
+Launch sets \(f=0\). A nonzero \(f\) requires the attribution and abuse
 controls in Section~\ref{paid-asynchronous-jobs-and-on-chain-coordination}.
 
 Unallocated credit goes to the UID of the subnet owner hotkey, which the chain

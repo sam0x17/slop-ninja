@@ -69,11 +69,7 @@ The common \(p\) is a scenario input, not a guaranteed quote available to every
 participant simultaneously. \(V_{\mathrm{pool}}\) is consequently the estimated realizable
 value of the paid-use pool.
 
-Equation~\ref{eq:mechanism-allocation} reserves \(c\) for later \textit{C},
-\(f\) for paid \textit{A} use, and \(1-c-f\) for \textit{A} quality.
-Increasing \(f\) reallocates this budget and can weaken the quality incentive;
-it does not create additional emissions. \textit{C} starts at \(c=0\), and
-paid service can operate with \(f=0\). Applying this arithmetic to later
+Equation~\ref{eq:mechanism-allocation} assigns a fraction \(f\) to paid use and the remainder to detection quality. The service can operate with \(f=0\). Applying this arithmetic to later
 \textit{B} requires its own approved reward and native-mechanism mapping.
 Native normalization, consensus, and caps can change actual payouts from
 \(R_i^{\mathrm{use}}\). A zero-work usage pool, one with no paid work in its
@@ -106,9 +102,7 @@ two full units merely because its author and host differ.
 \subsection{Pricing sensitivity and a scale example}
 
 The planning costs in Section~\ref{market-pricing-in-alpha} are
-\(C_{\mathrm{model}}=\$0.0002875\)--\(\$0.000425\) for raw-text detection and
-\(\$0.0082885\) for revision per 1,000 words. At \(M_{\mathrm{price}}=25\), their
-prices are \(\$0.0071875\)--\(\$0.010625\) and \(\$0.2072125\). The \(\$0.02\)
+\(C_{\mathrm{model}}=\$0.0002875\)--\(\$0.000425\) per 1,000 words of raw-text detection. At \(M_{\mathrm{price}}=25\), the price is \(\$0.0071875\)--\(\$0.010625\). The \(\$0.02\)
 hypothesis for quoted detection jobs instead implies
 \(M_{\mathrm{price}}\approx47\)--\(70\); the detection products of
 Section~\ref{testnet-revenue} are priced separately. For a
@@ -131,19 +125,10 @@ enters this calculation.}
 \label{fig:pricing-sensitivity}
 \end{figure}
 
-The revision scenario assigns \(\$0.00271875\) per job to the miner's proposer
-calls. Operator model, compute, storage, and delivery costs are approximately
-\(\$0.0079\)--\(\$0.0085\). Raw-text detection's corresponding operator subtotal
+The estimated operator delivery subtotal for raw-text detection
 is \(\$0.0004\)--\(\$0.0009\). Table~\ref{tab:tokenomics-volume} scales these
 proxies without economies of scale. Burn principal is unavailable for either
 party's bills.
-
-Revision cost is sensitive to its resolver. The batched 8B resolution budget
-costs \(\$0.00093\) after the retry allowance; a 70B resolver using 20,000 input
-and 2,000 output tokens at the stated tariff would cost \(\$0.0129575\) instead,
-raising revision model cost from \(\$0.0082885\) to \(\$0.020316\), about
-\(\$0.5079\) at \(M_{\mathrm{price}}=25\). For such workloads the escalation
-rate and workload bounds matter more than the multiplier.
 
 \begin{table}[htbp]
 \centering\small
@@ -153,8 +138,6 @@ Service & Jobs & Burn principal & Miner serving & Operator delivery \\
 \midrule
 Detection & 1,000 & \$7.19--\$10.63 & --- & \$0.39--\$0.93 \\
 Detection & 100,000 & \$719--\$1,063 & --- & \$39--\$93 \\
-Revision & 1,000 & \$207.21 & \$2.72 & \$7.90--\$8.50 \\
-Revision & 100,000 & \$20,721.25 & \$271.88 & \$790--\$850 \\
 \bottomrule
 \end{tabularx}
 \caption{Illustrative period totals at \(M_{\mathrm{price}}=25\) for 1,000-word jobs, rounded
@@ -174,18 +157,6 @@ Purchase-and-burn establishes no law forcing this response:
 \(f\), \(E_{\mathrm{miner}}\), and realizable \(p\) may each remain flat or fall. With a fixed
 pool, doubling volume halves the reward per unit. Equation~\ref{eq:inference-capacity}
 then gives a budget-dependent serving limit, not unlimited scalability.
-
-\begin{figure}[htbp]
-\centering
-\input{figures/tokenomics-volume.tex}
-\caption{Revision totals versus delivered 1,000-word jobs in one period.
-Burn principal is \$0.2072125 per job; miner proposer cost is \$0.00271875;
-operator delivery costs span \$0.0079--\$0.0085. Both axes are logarithmic.
-The curves scale fixed planning assumptions and exclude the additional costs
-listed in Table~\ref{tab:tokenomics-volume}. The burn curve is not a funding
-source, and no alpha price or emission trajectory is forecast.}
-\label{fig:volume-sensitivity}
-\end{figure}
 
 Operator solvency needs its own constraint. Let \(T_{\mathrm{cash}}\) be available treasury
 cash excluding customer custody, \(F_{\mathrm{cash}}\) additional realized operating funding,
@@ -250,7 +221,7 @@ attack budget; a miner-only calculation cannot establish resistance.
 Low demand makes reward concentration and fixed costs more important; high
 demand raises aggregate bills and can dilute rewards below serving cost.
 Calibration must test both regimes, including declining realizable token value,
-illiquid sales, resolver escalation in later \textit{B}'s parsed workloads, retry spikes, provider repricing,
+illiquid sales, escalating inference costs, retry spikes, provider repricing,
 delayed burns, and post-burn refunds. Use measured cost distributions rather
 than only averages, and treat free beta inference as a temporary subsidy.
 

@@ -34,19 +34,14 @@ split, but the pre-registered verdict failed because its three-seed recipe
 missed one domain slice. SlopNinja's first span package leaves those document
 outputs unchanged and adds a span head; retrospectively, on the consumed Test,
 it reaches character F1 0.544 on spans of at least 24 words and puts a span on
-2.5\% of human documents. \textit{A} reads raw text and uses no
-context-free-grammar (CFG) features, which failed their first real-data test.
+2.5\% of human documents. \textit{A} reads raw text.
 Private writer profiles use \textit{A}'s encoder plus stylometric features; no
 profile tested so far is a reliable author-fit signal.
 
 \textit{B}'s proposed private adapters run in miner-owned Cloudflare accounts:
 miners pay their model bills but must not receive customer prompts or responses.
-Cloudflare and SlopNinja remain trusted operators. \textit{B}'s editing
-pipeline is planned to use a shared English grammar for typed word, phrase, and
-clause edits and for revision guidance. Mechanism \textit{C} credits accepted
-reusable contributions to that grammar once. It activates by its own decision,
-which may come before \textit{B}'s so the grammar can grow first, and is not
-required for the \textit{A} launch.
+Cloudflare and SlopNinja remain trusted operators. Each proposed revision is evaluated for preservation of meaning, readability,
+and the voice requested by the customer.
 
 One lead validator, operated by SlopNinja, serves as the coordinator. The
 protocol below states requirements, and Section~\ref{implementation-status}

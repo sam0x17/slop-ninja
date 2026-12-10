@@ -89,11 +89,7 @@ output key for private retrieval. Private storage uses tenant authorization,
 encryption, and declared retention. Operational logs contain identifiers,
 usage, transitions, and normalized errors; provider errors must be sanitized
 because they can echo a prompt. Content logging is disabled in Workers, traces,
-and support tools. Profiles, vectors, intermediate candidates, and, for later
-\textit{B}, parse trees and cached resolver outputs receive the same protection
-as the original text. \textit{B}'s parsing and ambiguity resolution, including
-any LLM resolver, run within the same SlopNinja and Cloudflare trust boundary;
-miners receive neither resolver inputs nor outputs.
+and support tools. Profiles, vectors, and intermediate candidates receive the same protection as the original text.
 
 The detection products of Section~\ref{testnet-revenue} keep only what a
 result page needs, for as long as the page exists. Pages do not expire: each
@@ -140,7 +136,7 @@ Model outputs are untrusted data. The runtime executes no generated tools,
 URLs, or callbacks, and enforces schemas, budgets, and size limits. The result
 viewer renders inert text without remote images or automatic link previews.
 MCP delivery does not authorize commands embedded in a document. These controls
-also apply to hostile source text and grammar contributions. An independent
+also apply to hostile source text. An independent
 security review before paid \textit{B} launch must test routing, credential
 storage, content logging, cross-job isolation, and result access under this
 provider-and-operator trust model.

@@ -13,7 +13,7 @@
     <text x="432" y="178" font-size="18" text-anchor="middle">Origin + attribution</text>
     <rect x="580" y="115" width="250" height="86" rx="5" fill="white" stroke="#8a9da1"/>
     <text x="705" y="148" font-size="21" text-anchor="middle">Later B workflow</text>
-    <text x="705" y="172" font-size="16" text-anchor="middle">Parse, edit, rank,</text>
+    <text x="705" y="172" font-size="16" text-anchor="middle">Propose edits, rank,</text>
     <text x="705" y="192" font-size="16" text-anchor="middle">validate, assemble</text>
     <path d="M204 79 H278" fill="none" stroke="#395c65" stroke-width="2"/>
     <path d="M278 74 L286 79 L278 84 Z" fill="#395c65"/>

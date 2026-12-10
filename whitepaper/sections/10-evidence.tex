@@ -476,30 +476,24 @@ rate. The test on ModernBERT-base's own pretrained weights, the narrow strata at
 full size, and a stronger attacker remain.
 
 \paragraph{Writer profiles, October 31, 2026.}\label{writer-profile-evidence}
-A frozen protocol compared writer profiles from the native CFG exporter, from
+A frozen protocol compared writer profiles from
 \(R_0\)'s encoder, and from a stylometric control of 203 function words and the
 2,000 most frequent character 3-grams, alone and in score fusions, on 630
 evaluation and 474 training writers from six public domains whose own documents
-neither system had seen~\cite{cfgvsencoder}. Profiles were unlearned: an average
+the study had withheld. Profiles were unlearned: an average
 of normalized, standardized reference vectors, scored by cosine. With five
-references, pooled verification AUC was 0.743 for CFG, 0.778 for the encoder,
-0.828 for stylometry, and 0.846 for the encoder fused with stylometry. CFG fell
-below the encoder by \(-0.034\) [\(-0.047\), \(-0.022\)]. Fused with the encoder
-it added \(+0.027\) [\(+0.022\), \(+0.032\)], and added to the encoder plus
-stylometry, in a follow-up on the same writers, only \(+0.0015\) [\(+0.0004\),
-\(+0.0025\)]. Operating points were weak for every profile: the strongest still
+references, pooled verification AUC was 0.778 for the encoder,
+0.828 for stylometry, and 0.846 for the encoder fused with stylometry. Operating points were weak for every profile: the strongest still
 passed 42\% of impostor trials at 90\% of genuine ones, and no threshold fitted
 on training writers held its false-accept target on withheld writers. For author
 fit, the nearest available data were hosted-model rewrites in a voice derived
 from one passage of the target writer. Every profile ranked them near chance,
 with mean per-target AUC 0.53--0.55, and the kind of rewrite moved scores more
 than the target did. All profiles used unlearned matchers, so these tests do not
-measure the learned matcher the design requires. CFG writer vectors therefore do
-not enter writer profiles; the grammar's planned role is \textit{B}'s edit
-representation (Section~\ref{later-b}).
+measure the learned matcher the design requires.
 
 
-\subsection{Implementation status}\label{implementation-status}
+\subsection{Implementation status as of November 16, 2026}\label{implementation-status}
 
 \paragraph{Implementation boundary.}\label{native-implementation-boundary}
 The native Rust adapter in this repository pins \texttt{rtao}
@@ -649,8 +643,7 @@ nor a serverless signing path is claimed as deployed evidence here.
 Research utilities include corpus/evaluation tools, a public Pangram-report
 reader, and an HPKE receipt prototype whose trusted assignments come from its
 caller. That prototype establishes neither a deployed key registry nor the
-customer protocol~\cite{receipts}. No trained grammar-based \textit{B}
-ranker exists, and no experiment has yet validated joint preservation,
+customer protocol~\cite{receipts}. No experiment described here has validated joint preservation,
 author-fit, and evasion performance. A production origin service and a commercially validated
 transformation service both remain to be demonstrated.
 

@@ -1,6 +1,6 @@
 # Whitepaper
 
-[Draft 0.66](slop_ninja.pdf), November 16, 2026, describes a subnet whose main
+[Draft 0.67](slop_ninja.pdf), December 10, 2026, describes a subnet whose main
 objective is B: transforming writing toward whatever voice the user chooses,
 their own or any other, while preserving meaning, readability, and tone. A
 supplies supporting detection and attribution signals for that editing process
@@ -50,12 +50,9 @@ escape, at a measured cost of about a tenth of an unrounded band at 1,000 cases)
 scores, clusters placed by their earliest-admitted member's score, a fallback
 cutoff against the previous reference, and burns for unallocated credit. Private writer profiles
 for later attribution and B author-fit feedback use A's encoder plus
-stylometric features and await a learned matcher. A uses no CFG features; the
-shared English grammar is kept as a later B input for edit units and revision
-guidance. B transformation and the C grammar contributions that support it
-activate separately, and the mainnet emission split is left open.
+stylometric features and await a learned matcher. Transformation requires a later activation decision. The mainnet emission split remains open.
 
-The current evidence is dated. On an October 30 sealed, pre-registered Test, the
+The implementation and experimental results below were recorded through November 16, 2026. On an October 30 sealed, pre-registered Test, the
 A baseline release candidate was noninferior to Pangram 4.1: balanced Brier 0.0518 against
 0.0551 after maps fitted by the same method on Calibration, a paired difference of −0.0049 [−0.0103, +0.0005], and 1.31% against
 2.35% human false positives at each detector's own 1% Calibration point. The
@@ -68,10 +65,7 @@ the consumed Test, it reaches character F1 0.544 on spans of at least 24 words
 and puts a span on 2.5% of human documents. Since November 9 it is
 SlopNinja's span-serving package: live scorer hosts fall into two arithmetic
 classes, and on each its document outputs equal R0's bit for bit, with span
-labels and offsets exact against the local run. CFG-only inputs failed their first real-data
-test, and CFG writer vectors scored below the encoder on writer verification and
-added little to encoder plus stylometry, so A uses no CFG features and the
-grammar continues as later B work. A Common Crawl pilot found a 3.1%
+labels and offsets exact against the local run. A Common Crawl pilot found a 3.1%
 detector flag rate with no trend across crawl years; its follow-ups reached 72%
 usable domain precision and passed both era gates on their point estimates.
 A native validator committed, re-committed and recovered weight commitments on
@@ -158,7 +152,7 @@ The authoritative source is [main.tex](main.tex), with editable LaTeX files in
 an editable SVG diagram and PGFPlots graph sources in [figures/](figures/). The
 source and rendered paper are design proposals. [The design notes](../docs/cloudflare-subnet-draft.md)
 provide more implementation detail for the coordinator-scored A-only pilot
-and the separately activated B and C mechanisms.
+and the proposed B transformation service.
 
 Run on the authorized compute host:
 
@@ -171,7 +165,7 @@ TeX Gyre Pagella/Heros and Latin Modern Mono fonts. It renders the SVG diagram
 and compiles the native LaTeX source, including the PGFPlots graphs. Build output
 stays in ignored `build/`. The PDF and PDF diagram are checked in.
 
-Draft 0.66 was built on the authorized compute host with `build.sh` inside a local Docker image
+Draft 0.67 was built on the authorized compute host with `build.sh` inside a local Docker image
 derived from `texlive/texlive:TL2025-historic`, pinned by digest
 `sha256:7056390eac37715fd3e01875037ceb4016cb17d44c611f7bbbfa7a012007979f`,
 with Debian's `librsvg2-bin` 2.63.3 added and the XeLaTeX format prebuilt. The
@@ -188,6 +182,6 @@ RUN fmtutil-sys --byfmt xelatex
 EOF
 docker build -t slop-ninja-whitepaper-tex:TL2025-historic-rsvg .
 docker run --rm --network none -u "$(id -u):$(id -g)" -e HOME=/tmp \
-  -e SOURCE_DATE_EPOCH=1794787200 \
+  -e SOURCE_DATE_EPOCH=1796860800 \
   -v "$PWD/whitepaper:/w" -w /w slop-ninja-whitepaper-tex:TL2025-historic-rsvg bash build.sh
 ```

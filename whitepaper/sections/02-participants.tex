@@ -88,11 +88,7 @@ language-model adapters served by Cloudflare in their own accounts and numeric
 rankers executed by SlopNinja. These miners maintain their delegated access,
 capacity, and billing, and pay for their model calls, including required
 evaluations. Customer payments follow the burn policy; no direct per-job
-reimbursement is promised. Later \textit{C} contributors submit public grammar
-and lexical improvements to the grammar \textit{B} uses for edits. Accepted
-contributions receive credit once under a separately activated contribution
-contract (Section~\ref{grammar-contributions}). Neither \textit{B} service obligations nor \textit{C} rewards apply to the
-\textit{A}-only launch.
+reimbursement is promised. These service obligations begin when \textit{B} activates.
 
 \subsection{Rust applications and serverless execution}
 
@@ -193,7 +189,7 @@ idempotent messages; a transaction in one Durable Object cannot atomically
 update another~\cite{cfdo}.
 
 All production inference, challenge generation and execution, and scoring run
-serverlessly. Model execution, and later \textit{B} parsing, take place
+serverlessly. Model execution takes place
 outside the objects that serialize admission and accounting. Bounded Rust/Wasm computation runs in
 Workers; a qualified Cloudflare serverless Container under SlopNinja's control
 supplies bounded computation beyond their limits, including every \textit{A}

@@ -29,16 +29,11 @@ when they serve the brief without losing information or increasing certainty.
 For the main intended customer workflow, the target is the private writer
 profile built from the samples the user supplies
 (Section~\ref{author-and-origin-detection}).
-The shared English CFG is the proposed pipeline's edit representation: it
-divides the source into word, phrase, and clause units, types each proposed
-edit, and reparses candidates so a revision can be compared with its source.
-\textit{A}'s continuous author-fit signal against that profile ranks successive
-revisions; grammar-level writer-style features are a candidate further input to
-that guidance, qualified on their own evidence. The
+After qualification, \textit{A}'s continuous author-fit signal against that profile would rank successive revisions. The
 categorical \emph{Provided writer} match alone is too coarse to guide this
 search. No representation tested so far supplies that signal: rewrites toward a
 target writer scored near chance against rewrites toward other writers for
-encoder, stylometric, CFG, and fused profiles alike, and the kind of rewrite
+encoder, stylometric, and fused profiles alike, and the kind of rewrite
 moved scores more than the target voice did (Section~\ref{writer-profile-evidence}).
 The feedback therefore waits for the learned matcher's qualification and for
 rewrites conditioned on several of a writer's own samples, data that does not
@@ -52,8 +47,7 @@ authorized editing runtime, and trusted preprocessing still reads the samples.
 Neither samples nor profiles enter a miner-accessible request path. Candidate
 selection retains separate meaning, readability, and tone checks; a higher fit
 score cannot erase a revision's production history.
-Whether the grammar's typed edits and this profile support useful transformation
-remains an empirical question. Private serving and the provider/operator trust boundary are specified
+Private serving and the provider/operator trust boundary are specified
 in Section~\ref{confidential-customer-inference}.
 
 The assembled document is the evaluation unit. Later qualification must cover
@@ -84,8 +78,7 @@ after issue, recovery executes the same judges. Miners cannot nominate the
 panel, benchmark inputs, or a replacement comparison. Too few competitive
 artifacts require separately reported, funded bootstrap comparisons.
 
-Run the complete source/candidate matrix under the frozen parsing, resolution,
-projection, and execution contracts. Retain the strongest detector's result
+Run the complete source/candidate matrix under the frozen editing and evaluation contracts. Retain the strongest detector's result
 separately. Miner self-scores remain nonauthoritative. Distinct artifacts and
 UIDs do not establish independent ownership; collusion and candidate-triggered
 errors belong in qualification tests. \textit{A} earns quality credit against

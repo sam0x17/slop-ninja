@@ -42,13 +42,9 @@ whether AI was involved. Signatures can overlap and change with prompts or
 editing; they are statistical evidence, not unique identifiers. Their value
 for AI detection must be measured on unseen writers, generators, and workflows.
 
-\textit{A} learns these signatures from raw text and uses no grammar features.
-A shared English grammar is planned as a later input for \textit{B}, where it
-locates typed word, phrase, and clause edits and guides revision. Detector
-evaluation can begin before transformation, private serving, or grammar
-incentives are ready.
+\textit{A} learns these signatures from raw text.
 
-The three logical mechanisms have distinct jobs:
+The subnet has two workstreams.
 \begin{itemize}\tightlist
 \item \textit{A}, AI detection and attribution: one text model estimates AI
 involvement from production origin, matches human or AI-model profiles, and
@@ -59,12 +55,7 @@ Launch includes \textit{A} alone.
 \item \textit{B}, writing transformation: a private model proposes revisions
 that fit the user's brief and chosen voice, reduce detector scores, and preserve
 meaning, readability, and intended tone. It activates separately.
-\item \textit{C}, grammar improvement for \textit{B}: accepted reusable lexical
-and structural contributions to the grammar that \textit{B} uses for edits earn
-credit once, after a separate acceptance and reward protocol is qualified. It
-activates by its own decision, possibly before \textit{B}.
 \end{itemize}
-These names describe workstreams, not three available native chain mechanisms.
 The launch uses one native mechanism; later allocation must fit the chain's
 supported mechanism interface (Section~\ref{benchmark-scoring-and-mechanism-mapping}).
 
@@ -95,27 +86,7 @@ We use \emph{slop} for defects in prose: vague or formulaic phrasing, needless
 repetition, filler, and other patterns that weaken the piece. This is an
 editorial definition, separate from production origin. Informal language,
 unusual grammar, or a writer's recurring verbal habit may be appropriate to a
-brief. The shared grammar planned for \textit{B}'s edits likewise describes
-English as used, including errors and nonstandard forms, rather than enforcing
-a prescriptive ideal.
-
-\subsection{The grammar's role in later editing}\label{grammar-role}
-
-A resolved parse exposes lexical choices, grammatical relations, and document
-structure in a reusable representation. \textit{B} is planned to use the shared
-English grammar to divide a source into typed word, phrase, and clause edit
-units and to compare each revision with its source (Section~\ref{later-b}).
-\textit{A} does not use it. The first real-data test of a CFG-only detector
-failed, and adding CFG features to text gave only a small, uncertain gain, so
-\textit{A}'s input contract is raw text (Section~\ref{input-contract}). A
-head-to-head test of writer profiles found CFG writer vectors below
-\textit{A}'s encoder on writer verification, by \(-0.034\) in AUC, simple
-stylometric features above both, and only \(+0.0015\) from adding CFG to the
-encoder plus stylometry, so private writer profiles use the encoder and
-stylometric features (Section~\ref{writer-profile-evidence}). For \textit{B},
-parsing costs money and time, and resolution can be wrong. Whether grammar-typed edits help
-\textit{B}, whether \textit{C}'s contributions improve them, and any later
-explanations each need their own evidence.
+brief.
 
 \subsection{Commercial thesis and users}\label{commercial-thesis}
 
@@ -125,7 +96,7 @@ writing, with origin probabilities and attribution as additional detail.
 \textit{A} artifacts become freely executable when their cohort's scoring starts. Paid
 access, through paid checks, the detection API, or quoted jobs, offers maintained attribution profiles, bounded execution of a qualified
 artifact, private delivery, and integration convenience. An \textit{A} detection job
-runs the raw-text model alone, with no grammar parse. Publishing a model does not establish
+runs the raw-text model. Publishing a model does not establish
 that users will pay for hosting it; the commercial pilot must measure repeat
 use, willingness to pay, false-positive disputes, and delivery cost.
 

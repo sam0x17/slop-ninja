@@ -12,9 +12,7 @@ This checks inference structure, not whether the components were trained jointly
 Known AI models have predefined author profiles alongside human
 writers. Detecting AI involvement is the primary purpose of the origin output
 and the only reward quantity; the other outputs are qualification gates. The
-transformation mechanism \textit{B} is deferred to Section~\ref{later-b};
-\textit{C}'s proposed contributions to the shared grammar that \textit{B} uses
-appear in Section~\ref{grammar-contributions}.
+transformation mechanism \textit{B} is deferred to Section~\ref{later-b}.
 
 The shared encoder is intended to let the two tasks improve each other.
 Learning author- and generator-specific writing patterns can help identify
@@ -184,12 +182,7 @@ the intended target for later \textit{B} revision using \textit{A}'s continuous
 author-fit feedback (Section~\ref{author-transformation-and-detector-evasion}).
 
 No profile type yet qualifies to back \emph{Provided writer} or that feedback.
-In an October 31, 2026 comparison on writers neither system had seen, unlearned
-profiles from \(R_0\)'s encoder beat CFG writer vectors on verification,
-stylometric features beat both, and adding CFG to the encoder plus stylometry
-gained only \(+0.0015\) in AUC, so CFG writer vectors are not a profile
-channel. Encoder plus stylometry was the strongest
-profile, yet at five references 42\% of impostor trials still passed when 90\%
+In an October 31, 2026 comparison on previously unseen writers, the strongest profile combined the encoder and stylometric features. Even so, at five references 42\% of impostor trials still passed when 90\%
 of genuine ones did, and no profile ranked rewrites toward a target writer much
 above chance (Section~\ref{writer-profile-evidence}). The next qualification is
 a learned matcher trained on fresh authors, with its acceptance thresholds
@@ -358,8 +351,7 @@ A further extension could identify words and constructions that materially
 influence a score, starting from the token-level outputs. Test explanations by
 removing or changing the cited text and measuring the model's response with
 meaning and context controls. Require stability across innocuous formatting
-changes. Explanations in terms of grammatical constructions belong to later
-\textit{B} revision guidance, which uses the shared grammar. An
+changes. An
 influence on a model score is evidence about its calculation, not proof that a
 word or construction was produced by AI. Attention weights or a generated
 explanation alone do not establish that influence. These explanations are a
@@ -386,27 +378,9 @@ with a token-level head (Section~\ref{span-outputs}). \(R_0\)'s architecture,
 with or without a token-level span head, defines the graphs that admission
 allows (Section~\ref{a-artifact-execution}).
 
-\textit{A} uses no features derived from a resolved context-free-grammar (CFG)
-parse. A CFG-only detector failed its first real-data test: on an October 26,
-2026 research Test of 102 documents
-(splits as in Section~\ref{splits}),
-CFG-only shared models had AI-involvement Brier 0.126--0.134 against 0.096 for a
-Calibration-mapped Pangram comparator on the same documents, and flagged
-67--87\% of human documents at the 0.5
-cutoff~\cite{cfgviability}. Adding CFG coordinates to frozen text features gave
-only a small, uncertain Development gain, 0.048--0.057 against 0.052--0.058 for
-text alone~\cite{v6cfgfusion}. Those tests used pooled grammatical-leaf counts;
-ordered and tree-aware CFG inputs remain untested. Parsing and ambiguity
-resolution also add latency and cost, and numeric features carry information
-about the source, so they provide no confidentiality guarantee.
-
-The grammar's planned uses are \textit{B}'s edit representation, which types
-edits and places a revision alongside its source (Section~\ref{later-b}), and
-\textit{C}'s contributions to it (Section~\ref{grammar-contributions}); neither
-depends on \textit{A}'s input contract. Any change to that contract, including
-grammar features, would need a new paired comparison against raw-text models,
-including its added cost, before admission
-(Section~\ref{development-and-launch-criteria}).
+A proposed change to the input contract needs a paired comparison on the same
+documents. Measure its effect on accuracy, latency, and delivered cost before
+admission (Section~\ref{development-and-launch-criteria}).
 
 \subsection{Artifact submission and execution policy}\label{a-artifact-execution}
 
